@@ -169,6 +169,10 @@ var G = (function () {
     lemon:{pal:{o:"#5a3236",y:"#f5d442",Y:"#fbe98a",d:"#d4a92a",g:"#6db36a",G:"#4f8f4d"},rows:[".....oo...","....ogGo..","..ooogoo..",".oyyyyyyo.","oyYYyyyydo","oyYyyyyydo","oyyyyyyydo",".oyyyyydo.","..oddddo..","...oooo..."]},
     leaf:{pal:{o:"#5a3236",g:"#6db36a",G:"#4f8f4d",l:"#97c459"},rows:["......oo..",".....oggo.","....ogllgo","...ogglgo.","..oggGgo..",".ogglgo...",".oglgo....","oGgo......","oGo.......","oo........"]},
     gum:{pal:{o:"#5a3236",s:"#c9ccd2",S:"#8e939c",w:"#ffffff",g:"#6db36a"},rows:["oooooooooo","osssssssSo","owwwwwwwSo","oggggggggo","owwwwwwwSo","osssssssSo","oooooooooo"]},
+    bell:{pal:{o:"#5a3236",y:"#f5c842",Y:"#fbe07a",d:"#c99a2e",r:"#e24b4a"},rows:["....oo....","...orro...","...oooo...","..oyYyyo..",".oyYyyyyo.",".oyyyyyyo.","oyyyyyyydo","oooooooooo","....od....","....oo...."]},
+    coal:{pal:{o:"#2a1f24",k:"#3b3035",K:"#5a5058",r:"#e24b4a"},rows:["...rr.....","..oroo....",".okkkkoo..","okKkkkkko.","okkkKkkkko","okkkkkkKko",".okkkkkko.","..oooooo.."]},
+    candy:{pal:{o:"#5a3236",y:"#f5c842",Y:"#fbe07a",b:"#c98b5a"},rows:["..........","oo......oo","oyo.oo.oyo","oyyoYYoyyo","oyyyyYyyyo","oyyoyyoyyo","oyo.oo.oyo","oo......oo"]},
+    glove:{pal:{o:"#5a3236",r:"#d9443a",R:"#a32d2d",w:"#fff6e4"},rows:["..o.o.o...",".oroRoro..",".ororoRo..",".ororoRo.o",".orrrrrRoro","orrrrrrrro.","orrrrrrRo..",".orrrrRo...",".owwwwwo...",".ooooooo..."]},
     unknown:{pal:{o:"#5a3236",w:"#fdebc8",p:"#e57ea3"},rows:["..oooooo..",".owwwwwwo.","owwwoowwwo","owwowwowwo","owwwwowwwo","owwwowwwwo","owwwowwwwo","owwwwwwwwo",".owwowwwo.","..oooooo.."]}
   };
   function itemSVG(name){
