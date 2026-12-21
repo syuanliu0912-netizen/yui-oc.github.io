@@ -16,7 +16,7 @@ var G = (function () {
     "長出花苞": "grow a bud", "開第二朵": "grow a second bloom", "發芽2": "sprout",
     /* 大門 */
     "新上架": "NEW", "最近住進來": "RECENTLY MOVED IN", "NEW 新上架": "NEW ARRIVAL", "{d} 上架": "Arrived {d}", "認識他": "Meet him", "最近沒有新角色": "No new arrivals lately",
-    "推開門，進花園逛逛吧": "Open the gate and take a walk inside", "即將發芽": "Sprouting soon", "門上好像有什麼在發光……": "Something on the gate is glowing…",
+    "推開門，進花園逛逛吧": "Open the gate and take a walk inside", "即將發芽": "Sprouting soon", "下一顆種子還在土裡": "The next seed is still underground", "門上好像有什麼在發光……": "Something on the gate is glowing…",
     "門開著，點拱門走回花園": "The gate is open. Tap the arch to go back in", "門上的小瓢蟲": "Ladybug on the gate", "走進花園": "Enter the garden", "種子包": "Seed packet", "花園大門": "Garden gate",
     /* 廣場 */
     "許願池": "Wishing Well", "丟一枚硬幣，看看今天誰出現": "Toss a coin and see who appears today", "丟一枚硬幣": "Toss a coin",
