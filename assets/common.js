@@ -134,8 +134,10 @@ var G = (function () {
     return '<svg viewBox="0 0 10 11" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">' + r + '</svg>';
   }
   /* 系列徽章：有圖用圖，沒圖先用色塊 */
-  function badge(sid) {
+  function badge(sid, c) {
     var s = SERIES[sid]; if (!s) return ""; var sn = L(s, "name");
+    /* 角色有自己的徽章（同系列不同圖案）就用角色的，放在 img/chars/角色代號/ */
+    if (c && c.badge) return '<img class="badge" src="' + img(c, c.badge) + '" alt="' + esc(sn) + '" title="' + esc(sn) + '">';
     if (s.badge) return '<img class="badge" src="' + s.badge + '" alt="' + esc(sn) + '" title="' + esc(sn) + '">';
     return '<span class="badge" style="background:' + s.color + '" title="' + esc(sn) + '">' + esc(sn.charAt(0)) + '</span>';
   }
@@ -184,6 +186,8 @@ var G = (function () {
     glove:{pal:{o:"#5a3236",r:"#d9443a",R:"#a32d2d",w:"#fff6e4"},rows:["..o.o.o...",".oroRoro..",".ororoRo..",".ororoRo.o",".orrrrrRoro","orrrrrrrro.","orrrrrrRo..",".orrrrRo...",".owwwwwo...",".ooooooo..."]},
     fan:{pal:{o:"#5a3236",w:"#fdebc8",W:"#f3d9a8",b:"#5b5fc7",B:"#8a8ee0",g:"#6db36a",d:"#a8693f"},rows:["...oooooooo...","..owWwWbWwWo..",".owWwWbBbWwWo.","owWwWwWgWwWwWo","owWwWwWgWwWwWo",".ooWwWwgwWwoo.","...ooWwWwoo...",".....oddo.....",".....oddo.....","......oo......"]},
     pin:{pal:{o:"#5a3236",y:"#f5c842",Y:"#c99a2e",b:"#5b5fc7",B:"#8a8ee0"},rows:["..obbo....",".obBbbo...",".obbbbo...","..obbo....","...oyo....","....oyo...",".....oyo..","......oyo.",".......oYo","........oo"]},
+    shell:{pal:{o:"#5a3236",c:"#fdebc8",C:"#e8c9a0",b:"#c98b5a"},rows:["....oo....","...ocCo...","..ocCcbo..",".ocCcCcbo.",".occCccbo.","ocCcCcCcbo","occccccbbo",".obbbbbbo.","..oooooo.."]},
+    sweater:{pal:{o:"#5a3236",g:"#9aa0a8",G:"#7b818a",w:"#c9ccd2"},rows:["...oooo...",".oogwwgoo.","oggggggggo","oggGgggGgo","ogoggggogo","ogogGgGogo","ogoggggogo","oo.oggo.oo","...oggo...","...oooo..."]},
     unknown:{pal:{o:"#5a3236",w:"#fdebc8",p:"#e57ea3"},rows:["..oooooo..",".owwwwwwo.","owwwoowwwo","owwowwowwo","owwwwowwwo","owwwowwwwo","owwwowwwwo","owwwwwwwwo",".owwowwwo.","..oooooo.."]}
   };
   function itemSVG(name){
