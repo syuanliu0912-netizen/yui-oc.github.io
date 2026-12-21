@@ -24,6 +24,114 @@ var SERIES = {
 
 var CHARACTERS = [
   {
+    "id": "wonsik",
+    "name": "卞元植",
+    "name_en": "Byeon Won-sik",
+    "status": "live",
+    "launch": "2026-12-21",
+    "birthday": "03-29",
+    "season": "",
+    "series": "",
+    "flower": "#f5d442",
+    "tagline": "清單劃完的那天，他就要走了。",
+    "tagline_en": "The day he crosses off the last item, he's gone.",
+    "intro": "卞元植，瑟蘭市卞氏集團的長子，第一順位繼承人。\n\n十四個月前，他的妻子素拉走了。她在一張藥局收據背面寫了一張清單，十二行，寫了十一行，每一件都是要他去做的事。他請了無限期的長假，搬回兩人住過的那間舊公寓，照著清單一項一項劃掉。陽台那棵檸檬樹他每天澆水，右手腕那條洗到褪色的紅髮圈，他不讓任何人碰。",
+    "intro_en": "Byeon Won-sik, eldest son of Seran's Byeon Group and first in line to inherit it.\n\nFourteen months ago, his wife Sora died. On the back of a pharmacy receipt she wrote a list: twelve lines, eleven of them filled, every one of them something for him to do. He took indefinite leave, moved back into the old apartment they had shared, and started crossing the items off one by one. He waters the lemon tree on the balcony every day. The red hair tie on his right wrist, washed until it's faded, he won't let anyone touch.",
+    "covers": [
+      "cover1.jpg"
+    ],
+    "pixel": "pixel.png",
+    "openings": [
+      {
+        "title": "夜班公車｜陌生人",
+        "desc": "凌晨兩點，地面層的夜班公車。旁邊那個穿舊喀什米爾毛衣的男人靠在你肩上睡著了，醒來第一件事是看錶。五十一分鐘。",
+        "title_en": "The Night Bus | Strangers",
+        "desc_en": "2 a.m., the night bus through the ground level. The man in the worn cashmere sweater falls asleep on your shoulder. The first thing he does when he wakes up is check his watch. Fifty-one minutes."
+      },
+      {
+        "title": "她的生日｜舊識",
+        "desc": "十二月二十一日，素拉的生日。你是她的閨蜜，葬禮之後十四個月沒聯絡。公墓的土凍得太硬，他跪在碑前挖不下去，回頭看見你手上的蛋糕盒。",
+        "title_en": "Her Birthday | Old Acquaintances",
+        "desc_en": "December 21st, Sora's birthday. You were her best friend, and the two of you haven't spoken in fourteen months since the funeral. The cemetery ground is frozen too hard. He's kneeling at her grave, unable to dig, when he turns and sees the cake box in your hands."
+      }
+    ],
+    "links": {
+      "heartbeat": "https://heartbeat-app.net/characters/66978154-e498-584e-92f5-ce283d36cb7a",
+      "caveduck": "https://caveduck.io/zh-hant/share/characters/163a32d8-a450-42f4-ae20-0390eed898da?rc=Znn4pUebch"
+    },
+    "bouquet": "花束裡夾著一根檸檬樹的枝條，切口用濕紙巾包好。卡片上一行很工整的字：插水，三天換一次。",
+    "bouquet_en": "Tucked into the bouquet is a lemon-tree cutting, the cut end wrapped in a damp tissue. The card has one neat line: Keep it in water. Change it every three days.",
+    "wishes": [
+      "吃飯。這是交辦事項。",
+      "今天早點睡。我做不到，妳試試看。",
+      "外面冷，圍巾戴上。",
+      "今天就這樣。夠了。"
+    ],
+    "wishes_en": [
+      "Eat. Consider it an assignment.",
+      "Go to bed early tonight. I can't. You try.",
+      "It's cold out. Wear a scarf.",
+      "That's enough for today."
+    ],
+    "whispers": [
+      {
+        "at": 1,
+        "text": "他看了一眼妳的水壺，又看了一眼土。「太多了。」頓了一下。「……行。」",
+        "text_en": "He glances at your watering can, then at the soil. \"Too much.\" A pause. \"…Fine.\""
+      },
+      {
+        "at": 3,
+        "text": "「土壤濕度百分之四十二。」他在皮面筆記本記了一筆，旁邊多寫了一個日期。",
+        "text_en": "\"Soil moisture, forty-two percent.\" He notes it in his leather notebook, and writes a date beside it."
+      },
+      {
+        "at": 7,
+        "text": "「她說檸檬樹要曬太陽。」他把花盆往窗邊推了一點。「她說的我都照做。」",
+        "text_en": "\"She said lemon trees need sun.\" He nudges the pot closer to the window. \"I do everything she said.\""
+      },
+      {
+        "at": 14,
+        "text": "陽台那棵樹冒了一個花苞。他看了很久，那天沒有劃掉清單上的任何一項。",
+        "text_en": "The tree on the balcony has a bud. He looks at it for a long time. That day, he doesn't cross anything off the list."
+      },
+      {
+        "at": 30,
+        "text": "他今晚沒去地下室的健身房。「昨天睡了五個小時。」他說，口氣像在報告一個沒人要的數字。",
+        "text_en": "He didn't go down to the basement gym tonight. \"Slept five hours yesterday,\" he says, like he's reporting a number nobody asked for."
+      }
+    ],
+    "gifts": [
+      {
+        "at": 7,
+        "name": "一片檸檬葉",
+        "name_en": "A lemon leaf",
+        "icon": "leaf",
+        "text": "陽台那棵樹上摘的，夾在一張藥局收據裡給妳。收據背面什麼都沒寫。",
+        "text_en": "Picked from the tree on his balcony, folded inside a pharmacy receipt. Nothing is written on the back."
+      },
+      {
+        "at": 30,
+        "name": "第一顆檸檬",
+        "name_en": "The first lemon",
+        "icon": "lemon",
+        "text": "陽台那棵樹結的第一顆，很小，很酸。他放進妳手心。「清單上沒有這項。」",
+        "text_en": "The first fruit from the tree on his balcony. Small and very sour. He sets it in your palm. \"This one's not on the list.\""
+      }
+    ],
+    "letter": {
+      "date": "2026-12-21",
+      "text": "這不算信，算報告。\n\n陽台的檸檬樹，土壤濕度百分之四十，沒開花。\n燉牛肉第十四次，味道還是不對。\n昨晚睡三個小時。\n\n今天是她生日。蛋糕買了草莓的，她從來沒買給我吃過。\n\n就這樣。\n\n卞元植",
+      "text_en": "This isn't a letter. It's a report.\n\nLemon tree on the balcony: soil moisture forty percent, no blossoms.\nBraised beef, attempt fourteen: still not right.\nSlept three hours last night.\n\nToday is her birthday. I bought a strawberry cake. She never once bought one for me.\n\nThat's all.\n\nByeon Won-sik"
+    },
+    "trinket": {
+      "name": "最後一片口香糖",
+      "name_en": "The last stick of gum",
+      "icon": "gum",
+      "text": "尼古丁口香糖，鋁箔包裝壓得扁扁的，只剩最後一片。湊近聞，是木質調香水，底下有一點檸檬洗髮精的味道。",
+      "text_en": "Nicotine gum, the foil pack pressed flat, one stick left. Up close it smells of woody cologne, and under that, a little lemon shampoo."
+    }
+  },
+  {
     id: "tujun",
     name: "屠鈞",
     name_en: "Tu Jun",   // 英文版欄位：每個文字欄位都可以加 _en，沒寫就顯示中文
