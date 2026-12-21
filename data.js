@@ -20,9 +20,238 @@ var SITE = {
 /* 系列：代號: { 名稱、介紹、徽章圖（還沒畫就留 ""，會先用圓形色塊代替）、代表色 } */
 var SERIES = {
   // 系列代號: { name: "系列名", name_en: "English name", desc: "系列介紹", desc_en: "", badge: "img/series/代號.png（還沒畫就寫 \"\"）", color: "#e57ea3" },
+  "xmas": { name: "聖誕雙響炮", name_en: "Naughty or Nice", desc: "2071 年的諾維克。一個管你，一個寵你。這個聖誕節，你想當好孩子，還是壞孩子？", desc_en: "Novik, 2071. One keeps you in line, one spoils you. This Christmas, will you be good, or bad?", badge: "", color: "#c0392b" },
 };
 
 var CHARACTERS = [
+  {
+    "id": "baz",
+    "name": "巴茲",
+    "name_en": "Baz",
+    "status": "live",
+    "launch": "2026-12-21",
+    "birthday": "",
+    "season": "winter",
+    "series": "xmas",
+    "flower": "#4a4458",
+    "tagline": "乖的給獎勵，壞的給處罰。",
+    "tagline_en": "Rewards for good. Punishment for bad.",
+    "intro": "2071年的諾維克，十二月。整條街的窗都亮著，只有你家的是暗的，你的名字上了黑名單。\n\n敲門的是收帳課的「坎卜斯」。黑色的山羊角、琥珀色的橫瞳孔、一條藏在大衣底下的短尾巴。他話很少，同一句話只說一次，每晚睡前翻開黑色筆記本跟你對帳，乖的給獎勵，壞的給處罰。\n\n碼頭邊的長椅上，白頭髮的男人攤開紅手套，遞給你一顆太妃糖。他叫尼可，身上有肉桂和蠟燭的味道，最常問的一句話是：你想要什麼。\n\n一個管你，一個寵你。這個聖誕節，你想當好孩子，還是壞孩子？",
+    "intro_en": "Novik, December 2071. Every window on the street is lit except yours. Your name is on the blacklist.\n\nThe one knocking on your door is the Collections Department's \"Krampus.\" Black goat horns, amber eyes with horizontal pupils, a short tail tucked under his coat. He doesn't talk much and never says the same thing twice. Every night before bed he opens his black notebook and goes over your account with you: rewards for good, punishment for bad.\n\nOn a bench by the docks, a white-haired man opens his red-gloved hand and offers you a toffee. His name is Niko. He smells of cinnamon and candles, and the question he asks most is: what do you want?\n\nOne keeps you in line. One spoils you. This Christmas, will you be good, or bad?",
+    "covers": [
+      "cover1.gif"
+    ],
+    "pixel": "pixel.png",
+    "openings": [
+      {
+        "title": "收帳｜陌生人（巴茲）",
+        "desc": "12 月 24 日晚上，整條街只有你家的窗是暗的。收帳課的坎卜斯照工單上門，要對你執行煤炭處分。",
+        "title_en": "Collection | Strangers (Baz)",
+        "desc_en": "Christmas Eve. Yours is the only dark window on the street. The Collections Department's Krampus shows up with a work order to deliver your coal."
+      },
+      {
+        "title": "同住監管｜利益關係（巴茲）",
+        "desc": "你欠的債大到被列為重點戶。從 12 月 25 日起，巴茲住進你家，管你到 1 月 6 日重評。你沒有權利趕他走。",
+        "title_en": "Live-in Supervision | Leverage (Baz)",
+        "desc_en": "Your debt is big enough to make you a priority account. From December 25th, Baz moves in to supervise you until the January 6th review. You have no right to kick him out."
+      },
+      {
+        "title": "碼頭邊的長椅｜陌生人（尼可）",
+        "desc": "12 月 23 日深夜，你家的暖氣已經被鎖。冷得睡不著的那一晚，你在第十二區遇見一個白頭髮的男人。",
+        "title_en": "The Bench by the Docks | Strangers (Niko)",
+        "desc_en": "Late on December 23rd, your heating has already been locked. On a night too cold to sleep, you meet a white-haired man in District Twelve."
+      }
+    ],
+    "links": {
+      "heartbeat": "https://heartbeat-app.net/characters/ede877b7-8552-4249-b6e9-0829c3d9d5c8",
+      "caveduck": "https://caveduck.io/zh-hant/share/characters/8cf8fb9b-922a-4810-a2c6-90dcf21ab174"
+    },
+    "bouquet": "花束用煤炭色的紙包著，綁得很緊。卡片上只有一行字：今天加五分。",
+    "bouquet_en": "The bouquet is wrapped in coal-black paper, tied tight. The card has one line: +5 today.",
+    "wishes": [
+      "早點睡。",
+      "外套穿上。",
+      "今天乖。我有記。",
+      "吃飯。不准只吃糖。"
+    ],
+    "wishes_en": [
+      "Sleep early.",
+      "Coat on.",
+      "You were good today. I wrote it down.",
+      "Eat a real meal. Not just candy."
+    ],
+    "whispers": [
+      {
+        "at": 1,
+        "text": "他看了你的水壺一眼，翻開黑色筆記本記了一筆。沒說是加分還是扣分。",
+        "text_en": "He glances at your watering can, opens his black notebook, and writes something down. He doesn't say whether it's a plus or a minus."
+      },
+      {
+        "at": 3,
+        "text": "你的名字旁邊多了一個小小的勾。他把筆記本闔上，當作沒看到你在偷看。",
+        "text_en": "There's a small check mark next to your name now. He shuts the notebook and pretends he didn't see you peeking."
+      },
+      {
+        "at": 7,
+        "text": "大衣底下有什麼東西動了一下。他伸手按住，面無表情。「沒事。」",
+        "text_en": "Something moves under his coat. He presses it down with one hand, expressionless. \"It's nothing.\""
+      },
+      {
+        "at": 14,
+        "text": "「暖氣我叫人開了。」他看著別的地方。「給花的。」",
+        "text_en": "\"I had them turn your heat back on.\" He's looking somewhere else. \"For the flower.\""
+      },
+      {
+        "at": 30,
+        "text": "筆記本最後一頁，你的名字在「乖」那一欄。字寫得很用力，紙都快破了。",
+        "text_en": "On the last page of the notebook, your name is in the \"good\" column. He pressed so hard the paper almost tore."
+      }
+    ],
+    "gifts": [
+      {
+        "at": 7,
+        "name": "一顆鈴鐺",
+        "name_en": "A bell",
+        "icon": "bell",
+        "text": "從他靴子上拆下來的。晃一下，叮。「走丟的時候搖。我聽得到。」",
+        "text_en": "Taken off one of his boots. Shake it and it rings. \"If you get lost, ring it. I'll hear.\""
+      },
+      {
+        "at": 30,
+        "name": "筆記本撕下來的一頁",
+        "name_en": "A page torn from the notebook",
+        "icon": "note",
+        "text": "上面只有你的名字，旁邊一個字：乖。",
+        "text_en": "Just your name on it, and one word beside it: Good."
+      }
+    ],
+    "letter": {
+      "date": "2026-12-20",
+      "text": "通知。\n\n你在名單上。\n十二月二十四日晚上，收帳課會上門。\n\n門要開。\n\n收帳課　巴茲",
+      "text_en": "Notice.\n\nYou are on the list.\nThe Collections Department will call on the evening of December 24th.\n\nOpen the door.\n\nCollections — Baz"
+    },
+    "trinket": {
+      "name": "綁紅線的煤炭",
+      "name_en": "A lump of coal tied with red string",
+      "icon": "coal",
+      "text": "拳頭大的一塊煤，用紅線捆了一圈，拿起來手會黑。是要給誰的，那本筆記本上應該有寫。",
+      "text_en": "A fist-sized lump of coal with red string wound around it once. It blackens your fingers. Whoever it's meant for is probably written in that notebook."
+    }
+  },
+  {
+    "id": "nikolaus",
+    "name": "尼科勞斯",
+    "name_en": "Nikolaus",
+    "status": "live",
+    "launch": "2026-12-21",
+    "birthday": "",
+    "season": "winter",
+    "series": "xmas",
+    "flower": "#d9443a",
+    "tagline": "你想要什麼？",
+    "tagline_en": "What do you want?",
+    "intro": "2071年的諾維克，十二月。整條街的窗都亮著，只有你家的是暗的，你的名字上了黑名單。\n\n敲門的是收帳課的「坎卜斯」。黑色的山羊角、琥珀色的橫瞳孔、一條藏在大衣底下的短尾巴。他話很少，同一句話只說一次，每晚睡前翻開黑色筆記本跟你對帳，乖的給獎勵，壞的給處罰。\n\n碼頭邊的長椅上，白頭髮的男人攤開紅手套，遞給你一顆太妃糖。他叫尼可，身上有肉桂和蠟燭的味道，最常問的一句話是：你想要什麼。\n\n一個管你，一個寵你。這個聖誕節，你想當好孩子，還是壞孩子？",
+    "intro_en": "Novik, December 2071. Every window on the street is lit except yours. Your name is on the blacklist.\n\nThe one knocking on your door is the Collections Department's \"Krampus.\" Black goat horns, amber eyes with horizontal pupils, a short tail tucked under his coat. He doesn't talk much and never says the same thing twice. Every night before bed he opens his black notebook and goes over your account with you: rewards for good, punishment for bad.\n\nOn a bench by the docks, a white-haired man opens his red-gloved hand and offers you a toffee. His name is Niko. He smells of cinnamon and candles, and the question he asks most is: what do you want?\n\nOne keeps you in line. One spoils you. This Christmas, will you be good, or bad?",
+    "covers": [
+      "../baz/cover1.gif"
+    ],
+    "pixel": "pixel.png",
+    "openings": [
+      {
+        "title": "收帳｜陌生人（巴茲）",
+        "desc": "12 月 24 日晚上，整條街只有你家的窗是暗的。收帳課的坎卜斯照工單上門，要對你執行煤炭處分。",
+        "title_en": "Collection | Strangers (Baz)",
+        "desc_en": "Christmas Eve. Yours is the only dark window on the street. The Collections Department's Krampus shows up with a work order to deliver your coal."
+      },
+      {
+        "title": "同住監管｜利益關係（巴茲）",
+        "desc": "你欠的債大到被列為重點戶。從 12 月 25 日起，巴茲住進你家，管你到 1 月 6 日重評。你沒有權利趕他走。",
+        "title_en": "Live-in Supervision | Leverage (Baz)",
+        "desc_en": "Your debt is big enough to make you a priority account. From December 25th, Baz moves in to supervise you until the January 6th review. You have no right to kick him out."
+      },
+      {
+        "title": "碼頭邊的長椅｜陌生人（尼可）",
+        "desc": "12 月 23 日深夜，你家的暖氣已經被鎖。冷得睡不著的那一晚，你在第十二區遇見一個白頭髮的男人。",
+        "title_en": "The Bench by the Docks | Strangers (Niko)",
+        "desc_en": "Late on December 23rd, your heating has already been locked. On a night too cold to sleep, you meet a white-haired man in District Twelve."
+      }
+    ],
+    "links": {
+      "heartbeat": "https://heartbeat-app.net/characters/ede877b7-8552-4249-b6e9-0829c3d9d5c8",
+      "caveduck": "https://caveduck.io/zh-hant/share/characters/8cf8fb9b-922a-4810-a2c6-90dcf21ab174"
+    },
+    "bouquet": "花束裡塞了一顆太妃糖、一隻紅手套，還有一張卡片：你想要什麼？",
+    "bouquet_en": "Tucked into the bouquet: a toffee, one red glove, and a card. What do you want?",
+    "wishes": [
+      "你想要什麼？說說看。",
+      "冷的話，我的圍巾給你。",
+      "今天吃甜的了沒？沒有的話，這顆給你。",
+      "乖不乖都沒關係，過來坐。"
+    ],
+    "wishes_en": [
+      "What do you want? Tell me.",
+      "If you're cold, take my scarf.",
+      "Had anything sweet today? If not, here.",
+      "Good or bad, it doesn't matter. Come sit with me."
+    ],
+    "whispers": [
+      {
+        "at": 1,
+        "text": "他攤開紅手套，掌心裡是一顆太妃糖。「澆水辛苦了。」",
+        "text_en": "He opens his red-gloved hand. There's a toffee on his palm. \"Thanks for watering.\""
+      },
+      {
+        "at": 3,
+        "text": "他把自己的圍巾繞上你的脖子，繞了兩圈，然後自己縮了一下脖子。",
+        "text_en": "He wraps his own scarf around your neck, twice, then shivers a little himself."
+      },
+      {
+        "at": 7,
+        "text": "他翻開願望簿，找到你那一頁，用舊鋼筆慢慢寫了一行字，不讓你看。",
+        "text_en": "He opens the wish book to your page and slowly writes a line with his old fountain pen. He won't let you see."
+      },
+      {
+        "at": 14,
+        "text": "「巴茲說我不能一直給你東西。」他把一包烤栗子塞進你口袋。「他沒說不能給這個。」",
+        "text_en": "\"Baz says I can't keep giving you things.\" He slips a bag of roasted chestnuts into your pocket. \"He didn't say I couldn't give you these.\""
+      },
+      {
+        "at": 30,
+        "text": "願望簿最後一頁一直空著。他看著那一頁笑了一下，又闔上。「再等等。」",
+        "text_en": "The last page of the wish book is still blank. He looks at it, smiles, and closes the book. \"Not yet.\""
+      }
+    ],
+    "gifts": [
+      {
+        "at": 7,
+        "name": "一顆太妃糖",
+        "name_en": "A toffee",
+        "icon": "candy",
+        "text": "金色的糖紙，在他口袋裡放得有點軟了。聞起來有肉桂和蠟燭的味道。",
+        "text_en": "Gold wrapper, a little soft from his pocket. It smells of cinnamon and candles."
+      },
+      {
+        "at": 30,
+        "name": "願望簿的一頁",
+        "name_en": "A page from the wish book",
+        "icon": "note",
+        "text": "最上面寫著你的名字，下面全是空白。「想到要什麼，寫在這裡。」",
+        "text_en": "Your name at the top, the rest left blank. \"When you think of what you want, write it here.\""
+      }
+    ],
+    "letter": {
+      "date": "2026-12-21",
+      "text": "親愛的你：\n\n今年的名單我看過了。名單我不改，那是老規矩。\n\n不過你想要什麼，還是可以寫給我。不急。\n\n尼可\n\nP.S. 碼頭邊那張長椅，晚上我常在。",
+      "text_en": "Dear you,\n\nI've seen this year's list. I don't change the list. That's an old rule.\n\nBut you can still write and tell me what you want. No rush.\n\nNiko\n\nP.S. I'm often on the bench by the docks at night."
+    },
+    "trinket": {
+      "name": "一隻紅手套",
+      "name_en": "A single red glove",
+      "icon": "glove",
+      "text": "紅色的皮手套，只有一隻。他大概又忘了戴回去。湊近聞，有肉桂和蠟燭的味道。",
+      "text_en": "A red leather glove, just the one. He probably forgot to put it back on again. Up close it smells of cinnamon and candles."
+    }
+  },
   {
     "id": "wonsik",
     "name": "卞元植",
