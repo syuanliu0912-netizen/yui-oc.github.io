@@ -25,6 +25,101 @@ var SERIES = {
 
 var CHARACTERS = [
   {
+    "id": "rindou",
+    "name": "竜胆",
+    "name_en": "Rindou",
+    "status": "live",
+    "launch": "2026-10-17",
+    "birthday": "09-13",
+    "season": "",
+    "series": "",
+    "flower": "#5b5fc7",
+    "tagline": "……可先說好了。若是被我逗得紅了臉，可別怪我。",
+    "tagline_en": "…Let's be clear, though. If I make you blush, don't blame me.",
+    "intro": "扇屋的花魁・竜胆（りんどう）。\n\n容貌出眾，風雅得體，言談間卻總藏著幾分令人難以招架的鋒芒。三言兩語便能將人逗得啞口無言，偏偏那副從容慵懶的模樣，又讓人難以真正惱他。\n\n他擅長琴棋書畫，也深諳待客之道。若想博得他的青睞，光有金銀可不夠——畢竟，能讓他多看一眼的事物，似乎從來不只一種。\n\n那麼，今夜您想與竜胆談些什麼呢？\n\n「……可先說好了。若是被我逗得紅了臉，可別怪我。」",
+    "intro_en": "Rindou, the oiran of the Ougiya.\n\nStriking to look at, graceful in every manner, yet there is always an edge hidden in his words that few can parry. A few light remarks and he leaves you speechless, and that unhurried, languid air of his makes it hard to truly be cross with him.\n\nHe is accomplished at music, go, calligraphy and painting, and knows well how to receive a guest. But gold and silver alone won't win his favor. After all, the things that can earn a second glance from him have never been just one kind.\n\nSo, what would you like to talk about with Rindou tonight?\n\n\"…Let's be clear, though. If I make you blush, don't blame me.\"",
+    "covers": [
+      "cover1.jpg"
+    ],
+    "pixel": "pixel.png",
+    "openings": [{"title": "樓下的投扇｜陌生人", "desc": "你被朋友硬拉進花街，在大座敷玩投扇，一扇也沒中。樓上沒點燈的座敷裡，竜胆倚著欄杆抽煙管，原本只是隨意一瞥，卻又多看了你一眼。", "title_en": "Fan Toss Downstairs | Strangers", "desc_en": "Your friends dragged you into the pleasure quarter, and in the great hall you try the fan-toss game and miss every throw. Upstairs, in an unlit room, Rindou leans on the railing with his long pipe. He meant only to glance your way, yet somehow he looks at you a second time."}],
+    "links": {
+      "heartbeat": "https://heartbeat-app.net/characters/7fd84385-2ef7-4b98-b766-9978772a76a1",
+      "caveduck": "https://caveduck.io/zh-hant/share/characters/ea68ade1-4a05-4dd7-9159-b0de800a9a60"
+    },
+    "bouquet": "花束只有一枝竜胆，用和紙包著，繫著一條紫色的細繩。紙上還留著淡淡的白粉香。",
+    "bouquet_en": "The bouquet is a single gentian wrapped in washi paper, tied with a thin purple cord. The paper still carries a faint scent of face powder.",
+    "wishes": [
+      "今夜月色不錯。您可別只顧著看我。",
+      "天涼了，回去時記得添件衣裳。",
+      "臉紅了？……我可什麼都還沒說。",
+      "我不跟人約下次。不過今晚，您還可以再坐一會兒。"
+    ],
+    "wishes_en": [
+      "The moon is lovely tonight. Do try to look at something other than me.",
+      "It's turned cold. Put on another layer on your way home.",
+      "Blushing? …I haven't even said anything yet.",
+      "I don't make promises about next time. But tonight, you may stay a little longer."
+    ],
+    "whispers": [
+      {
+        "at": 1,
+        "text": "「這壺水，是特地為我提來的？」他以扇掩口，眼尾一彎。「那可得好好謝您。」",
+        "text_en": "\"Did you carry this water all the way here just for me?\" He hides his smile behind his fan, the corners of his eyes curving. \"Then I must thank you properly.\""
+      },
+      {
+        "at": 3,
+        "text": "「說了幾時來，就幾時來。我不喜歡等人，也不讓人等我。」",
+        "text_en": "\"Come when you said you would. I don't like waiting for people, and I don't keep them waiting either.\""
+      },
+      {
+        "at": 7,
+        "text": "他從不跟人約「下次」。今晚他把琴收起來，問的是：「明日，您幾時有空？」",
+        "text_en": "He never promises anyone a \"next time.\" Tonight he puts away the koto and asks instead: \"Tomorrow. When are you free?\""
+      },
+      {
+        "at": 14,
+        "text": "「今夜的花錢，就不收了。」他替你斟上酒。「別多想，是看在這壺水的份上。」",
+        "text_en": "\"No fee tonight.\" He pours your sake himself. \"Don't read into it. It's for the sake of the water.\""
+      },
+      {
+        "at": 30,
+        "text": "他沒有逗你，也沒有說話，只是替你斟了一杯酒，看著你慢慢喝完。",
+        "text_en": "He doesn't tease you, doesn't say a word. He only pours you a cup and watches you drink it slowly to the last drop."
+      }
+    ],
+    "gifts": [
+      {
+        "at": 7,
+        "name": "一把摺扇",
+        "name_en": "A folding fan",
+        "icon": "fan",
+        "text": "扇屋的扇子，扇面畫著一枝竜胆。「借您的。下回來，記得還我。」",
+        "text_en": "A fan from the Ougiya, a single gentian painted on its face. \"It's a loan. Bring it back next time you come.\""
+      },
+      {
+        "at": 30,
+        "name": "一張摺好的紙箋",
+        "name_en": "A folded note",
+        "icon": "note",
+        "text": "字跡秀麗，只有一行：「今晚亥時。我會在。」",
+        "text_en": "Elegant handwriting, just one line: \"Tonight, the hour of the boar. I'll be here.\""
+      }
+    ],
+    "letter": {
+      "date": "2026-10-17",
+      "text": "致今夜的客人：\n\n扇屋的燈，亥時過後才點。\n\n來之前，先想好要與我談些什麼。琴、棋、書、畫，或是別的什麼，我都奉陪。\n\n只是有一件事先說好——\n若是被我逗得紅了臉，可別怪我。\n\n竜胆",
+      "text_en": "To tonight's guest,\n\nThe lanterns of the Ougiya are lit only after the hour of the boar.\n\nBefore you come, decide what you'd like to talk about. Music, go, calligraphy, painting, or something else entirely. I'll keep you company in any of them.\n\nOnly one thing, settled in advance:\nif I make you blush, don't blame me.\n\nRindou"
+    },
+    "trinket": {
+      "name": "一支金髮簪",
+      "name_en": "A gold hairpin",
+      "icon": "pin",
+      "text": "簪頭雕著一朵竜胆，掉在花叢裡。這種東西他不會隨便掉，大概是故意的。",
+      "text_en": "A gentian carved at its head, dropped among the flowers. He doesn't lose things like this by accident. Probably on purpose."
+    }
+  },
+  {
     "id": "baz",
     "name": "巴茲",
     "name_en": "Baz",
