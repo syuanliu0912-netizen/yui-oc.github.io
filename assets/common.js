@@ -16,7 +16,7 @@ var G = (function () {
     "長出花苞": "grow a bud", "開第二朵": "grow a second bloom", "發芽2": "sprout",
     /* 大門 */
     "新上架": "NEW", "最近住進來": "RECENTLY MOVED IN", "NEW 新上架": "NEW ARRIVAL", "{d} 上架": "Arrived {d}", "認識他": "Meet him", "最近沒有新角色": "No new arrivals lately",
-    "推開門，進花園逛逛吧": "Open the gate and take a walk inside", "即將發芽": "Sprouting soon", "下一顆種子還在土裡": "The next seed is still underground", "門上好像有什麼在發光……": "Something on the gate is glowing…",
+    "推開門，進花園逛逛吧": "Open the gate and take a walk inside", "即將發芽": "Sprouting soon", "{d} 發芽": "Sprouts on {d}", "下一顆種子還在土裡": "The next seed is still underground", "門上好像有什麼在發光……": "Something on the gate is glowing…",
     "門開著，點拱門走回花園": "The gate is open. Tap the arch to go back in", "門上的小瓢蟲": "Ladybug on the gate", "走進花園": "Enter the garden", "種子包": "Seed packet", "花園大門": "Garden gate",
     /* 廣場 */
     "許願池": "Wishing Well", "丟一枚硬幣，看看今天誰出現": "Toss a coin and see who appears today", "丟一枚硬幣": "Toss a coin",
@@ -79,7 +79,16 @@ var G = (function () {
   }
   function currentSeason() { return seasonOfMonth(new Date().getMonth() + 1); }
   function live() { return CHARACTERS.filter(function (c) { return c.status === "live" && (!c.launch || parseDate(c.launch) <= today()); }); }
-  function pending() { return CHARACTERS.filter(function (c) { return c.status === "pending"; }); }
+  function pending() {
+    /* 待上架：status 寫 pending 的，加上 live 但上架日還沒到的（自動變成種子包，上架日當天自己發芽） */
+    return CHARACTERS.filter(function (c) { return c.status === "pending" || (c.status === "live" && c.launch && parseDate(c.launch) > today()); })
+      .map(function (c) {
+        if (c.seed) return c;
+        var p = c.launch.split("-"), d = (+p[1]) + "/" + (+p[2]);
+        return { id: c.id, name: c.name, series: c.series, seed: { color: c.flower || "#e57ea3",
+          clues: [L(c, "tagline"), t("{d} 發芽", { d: d })] } };
+      });
+  }
   function byId(id) { for (var i = 0; i < CHARACTERS.length; i++) if (CHARACTERS[i].id === id) return CHARACTERS[i]; return null; }
   function img(c, f) { return "img/chars/" + c.id + "/" + f; }
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
