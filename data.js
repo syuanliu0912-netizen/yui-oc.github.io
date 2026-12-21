@@ -26,6 +26,115 @@ var SERIES = {
 
 var CHARACTERS = [
   {
+    "id": "hallur",
+    "name": "哈勒",
+    "name_en": "Hallur",
+    "status": "live",
+    "launch": "2026-12-06",
+    "birthday": "",
+    "season": "",
+    "series": "asset",
+    "badge": "badge.png",
+    "flower": "#4b8fa0",
+    "tagline": "別刮花，我很貴。",
+    "tagline_en": "Don't scratch me. I'm expensive.",
+    "intro": "2074 年，海面下一百二十公尺的深井站。\n你是新調來的研究員，負責 C 號水槽裡那個「東西」。\n\n他叫哈勒，以前是潛水員，三年前簽下一份醫療研究合約，被植入鯨豚的基因。同批六個人，只剩他還活著。\n他會叼著偷來的識別證向你邀功，會貼著玻璃聽你的心跳，會把你算進他的「群」，然後再也不讓你走。\n他不懂愛，也不喊痛。站裡的人叫他 C 槽、叫他資產，他自己說：別刮花，我很貴。\n\n你手上握著他追蹤環的遙控器。\n要不要按，由你決定。",
+    "intro_en": "2074. Deep Well Station, one hundred and twenty meters below the surface.\nYou are the newly transferred researcher in charge of the \"thing\" in Tank C.\n\nHis name is Hallur. He used to be a diver. Three years ago he signed a medical research contract and had cetacean genes implanted. Of the six in his batch, he is the only one still alive.\nHe brings you stolen ID badges in his mouth and waits to be praised. He presses against the glass to listen to your heartbeat. He counts you into his \"pod,\" and then he never lets you leave.\nHe doesn't understand love, and he never says it hurts. The station staff call him Tank C, or the asset. He says it himself: Don't scratch me. I'm expensive.\n\nIn your hand is the remote for his tracking cuff.\nWhether you press it is up to you.",
+    "covers": [
+      "cover1.jpg"
+    ],
+    "pixel": "pixel.png",
+    "openings": [
+      {
+        "title": "新調來的研究員｜陌生人",
+        "desc": "升降井的門一打開耳朵就開始痛。你接手 C 號水槽的第一天，一張灰色的臉從水底浮上來，貼著玻璃聽你的心跳，然後翻上岸，把一支咬爛的採樣器吐在你腳邊。",
+        "title_en": "The New Researcher | Strangers",
+        "desc_en": "Your ears start aching the moment the lift doors open. On your first day in charge of Tank C, a grey face rises from the bottom, presses to the glass to listen to your heartbeat, then climbs out and spits a chewed-up sampler at your feet."
+      },
+      {
+        "title": "他的研究員｜熟人",
+        "desc": "你負責他已經半年。他把你算進了群，用只屬於你的哨音叫你，記得你的班表；早班的燈還沒亮，他就等在玻璃邊。",
+        "title_en": "His Researcher | Acquaintances",
+        "desc_en": "You've been in charge of him for half a year. He's counted you into his pod, calls you with a whistle that belongs only to you, and knows your shifts by heart. Before the morning lights even come on, he's waiting at the glass."
+      }
+    ],
+    "links": {
+      "heartbeat": "",
+      "caveduck": "https://caveduck.io/zh-hant/share/characters/050d0b85-9b2a-49bd-99dc-04cd34238caa"
+    },
+    "bouquet": "花束用防水袋包著，濕的。中間塞了一個咬出小洞的瓶蓋。卡片上沒有字，只有一排齒痕。",
+    "bouquet_en": "The bouquet is wrapped in a waterproof bag, still wet. A bottle cap with little bite holes is stuffed in the middle. The card has no words, only a row of teeth marks.",
+    "wishes": [
+      "你心跳，今天比較慢。好。",
+      "水，夠嗎。你也要喝。",
+      "不要走太遠。群，要一起。",
+      "喀答喀答。早。"
+    ],
+    "wishes_en": [
+      "Your heart, slower today. Good.",
+      "Water. Enough? You drink too.",
+      "Don't go far. Pod stays together.",
+      "Click-click. Morning."
+    ],
+    "whispers": [
+      {
+        "at": 1,
+        "text": "他貼著玻璃，喀答了兩聲，歪頭聽你。「新的喔。」",
+        "text_en": "He presses to the glass, clicks twice, tilts his head to listen to you. \"New one.\""
+      },
+      {
+        "at": 3,
+        "text": "他叼來一張識別證放在你腳邊，咧嘴等你誇他。上面的照片是帕爾森。",
+        "text_en": "He drops an ID badge at your feet and grins, waiting to be praised. The photo on it is Parsson's."
+      },
+      {
+        "at": 7,
+        "text": "他對著你吹了一段哨音，很短。「你的。」他說。只給你一個人用。",
+        "text_en": "He whistles at you, a short little tune. \"Yours,\" he says. It's for you and nobody else."
+      },
+      {
+        "at": 14,
+        "text": "「你下班，我在門口等。燈暗掉，水變冷，我還在。」他停了一下。「那個，叫什麼。」",
+        "text_en": "\"You go off shift, I wait at the door. Lights go dark, water gets cold, I'm still there.\" He pauses. \"That. What's it called.\""
+      },
+      {
+        "at": 30,
+        "text": "他把額頭貼在你胸口，聽了很久很久。「群。」他說。「你是。不准走。」",
+        "text_en": "He rests his forehead against your chest and listens for a long, long time. \"Pod,\" he says. \"You are. Don't leave.\""
+      }
+    ],
+    "gifts": [
+      {
+        "at": 7,
+        "name": "一個瓶蓋",
+        "name_en": "A bottle cap",
+        "icon": "cap",
+        "text": "他藏在水槽底下縫裡的收藏，被咬出一圈小洞。「最好的。給你。」",
+        "text_en": "From the stash he hides in a crack at the bottom of the tank, bitten with a ring of little holes. \"Best one. For you.\""
+      },
+      {
+        "at": 30,
+        "name": "一張舊照片",
+        "name_en": "An old photo",
+        "icon": "photo",
+        "text": "入組登記照，二十四歲的他站在港口，穿著起毛球的灰毛衣在笑。背面被咬掉一個角。「他在笑。給你。」",
+        "text_en": "His intake photo: twenty-four years old, standing at a harbor in a pilled grey sweater, smiling. One corner of the back has been bitten off. \"He's smiling. For you.\""
+      }
+    ],
+    "letter": {
+      "date": "2026-12-06",
+      "text": "字很歪，一筆一筆像用指甲刻的。\n\n新的。\n\n水，冷。\n魚，死的，不要。\n你的心跳，好吵。\n\n明天，也來。\n\nC 槽",
+      "text_en": "The handwriting is crooked, every stroke like it was scratched with a fingernail.\n\nNew one.\n\nWater, cold.\nFish, dead ones, no.\nYour heart, so loud.\n\nTomorrow, come too.\n\nTank C"
+    },
+    "trinket": {
+      "name": "咬爛的採樣器",
+      "name_en": "A chewed-up sampler",
+      "icon": "tube",
+      "text": "塑膠殼上印著站裡的資產編號，被咬出一整排細細的小洞，還是濕的。大概是誰藏在這裡的。",
+      "text_en": "The plastic casing is printed with the station's asset number and bitten with a neat row of tiny holes. Still wet. Someone must have hidden it here."
+    }
+  },
+  {
     "id": "eugene",
     "name": "尤金",
     "name_en": "Eugene",
