@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角色｜YUI's Garden</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+body{background:#f4e9d4;background-image:linear-gradient(45deg,rgba(243,167,193,.12) 25%,transparent 25%,transparent 75%,rgba(243,167,193,.12) 75%),linear-gradient(45deg,rgba(243,167,193,.12) 25%,transparent 25%,transparent 75%,rgba(243,167,193,.12) 75%);background-size:32px 32px;background-position:0 0,16px 16px}
+.wrap{max-width:1040px;margin:0 auto;padding:70px 16px 60px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px}
+@media (max-width:760px){.wrap{grid-template-columns:1fr;padding-top:64px}}
+.top{position:fixed;left:12px;top:12px;right:100px;flex-wrap:wrap;z-index:950;display:flex;gap:8px}
+.car{position:relative;padding:10px;align-self:start}
+.car .frame{position:relative;aspect-ratio:3/4;overflow:hidden;border:3px solid var(--ink);background:#ddd}
+.car .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.car .frame img.on{opacity:1}
+.car .nav{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.car .nav i{width:12px;height:12px;border:2px solid var(--ink);background:var(--warm);cursor:pointer}
+.car .nav i.on{background:var(--dpink)}
+.car .ar{position:absolute;top:45%;font-size:18px;padding:2px 9px}
+.car .ar.l{left:-6px}.car .ar.r{right:-6px}
+.info{padding:22px}
+.info h1{margin:0;font-size:30px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.info h1 .badge{width:30px;height:30px;font-size:14px}
+.meta{margin:6px 0 14px;color:#8a5a5e;font-size:14px}
+.meta a{color:inherit}
+.tl{background:var(--warm);padding:10px 14px;border-left:6px solid var(--dpink);margin:0 0 16px;font-size:17px;line-height:1.7}
+.intro{white-space:pre-line;line-height:1.9;margin:0 0 20px}
+h2{font-size:18px;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:10px;height:10px;background:var(--dpink);border:2px solid var(--ink)}
+.ops{display:grid;gap:10px}
+.op{background:#fffaf0;border:2px solid var(--ink);padding:10px 12px}
+.op b{display:block;margin-bottom:2px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.water{display:flex;gap:16px;align-items:center;background:#fffaf0;border:2px solid var(--ink);padding:12px}
+.water .pot{width:80px;flex:none;position:relative}
+.water .pot svg{display:block;width:100%;transition:transform .4s}
+.water .pot .drop{position:absolute;left:50%;top:-10px;width:8px;height:10px;background:#5bb4dc;border:2px solid var(--ink);opacity:0}
+.water .pot .drop.go{animation:dr .6s ease-in}
+@keyframes dr{0%{opacity:1;transform:translateY(-20px)}100%{opacity:0;transform:translateY(40px)}}
+.water p{margin:0 0 8px;font-size:14px}
+.wh{margin-top:10px;display:grid;gap:6px}
+.wh div{background:var(--warm);padding:8px 10px;font-size:14px;border-left:4px solid var(--green)}
+.wh .lock{background:#eee;color:#999;border-left-color:#bbb}
+.water .pot{width:110px}
+.water .pot em{display:block;text-align:center;font-style:normal;font-size:12px;margin-top:4px;color:#8a5a5e}
+.pot.grow #fl{animation:grow .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes grow{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.water .pot #fl{display:block;min-height:110px;display:flex;align-items:flex-end}
+.water .pot #fl>*{width:100%}
+.prog{height:12px;border:2px solid var(--ink);background:#fff;margin-bottom:8px}
+.prog i{display:block;height:100%;background:var(--green);transition:width .5s}
+.gfs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 2px}
+.gfs .gl{font-size:13px;font-weight:700;margin-right:2px}
+.gi{border:2px solid var(--ink);background:var(--warm);padding:4px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:var(--ink)}
+.gi span{width:30px;display:block}.gi span svg,.gi span img{display:block;width:100%}
+.gi small{font-size:11px}
+.gi.no{cursor:default;background:#eee;color:#999}.gi.no span{filter:brightness(0) opacity(.18)}
+.sib{display:flex;gap:10px;flex-wrap:wrap}
+.sib a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--ink);text-decoration:none;width:72px;text-align:center}
+.sib img{width:64px;border:2px solid var(--ink)}
+.sday{background:var(--dpink);color:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:6px 12px;display:inline-block;margin-bottom:12px;font-weight:700;animation:sb 1.2s steps(2) infinite}
+@keyframes sb{50%{transform:translateY(-3px)}}
+.nf{max-width:420px;margin:120px auto;padding:24px;text-align:center}
+</style>
+</head>
+<body>
+<div class="top" id="top"></div>
+<div id="root"></div>
+<script src="data.js"></script>
+<script src="assets/common.js"></script>
+<script>
+G.init();
+var c=G.byId(G.param("id")), root=document.getElementById("root");
+var top_=document.getElementById("top");
+if(!c||c.status!=="live"){
+  top_.innerHTML='<a class="pbtn cream" href="'+G.link("plaza.html")+'">'+G.t("← 回廣場")+'</a>';
+  root.innerHTML='<div class="nf panel"><h3>'+G.t("找不到這位角色")+'</h3><p>'+G.t("也許他還沒發芽。")+'</p></div>';
+}else{
+  G.meet(c.id);
+  var S=G.seasonOf(c); document.title=G.L(c,"name")+"｜YUI's Garden";
+  top_.innerHTML='<a class="pbtn cream" href="'+G.link("zone.html?s="+S)+'">'+G.t("← 回{s}",{s:G.SEASONS[S].name})+'</a><a class="pbtn cream" href="'+G.link("plaza.html")+'">'+G.t("廣場")+'</a>';
+  var sib=c.series?G.live().filter(function(x){return x.series===c.series&&x.id!==c.id;}):[];
+  var L=c.links||{}, links=[["heartbeat","HeartBeat"],["caveduck","Caveduck"]].filter(function(p){return L[p[0]];});
+  root.innerHTML='<div class="wrap">'+
+   '<div class="car panel"><div class="frame">'+c.covers.map(function(f,i){return '<img src="'+G.img(c,f)+'" alt="'+G.esc(G.L(c,"name"))+'"'+(i?'':' class="on"')+'>';}).join("")+'</div>'+
+     (c.covers.length>1?'<button class="ar l pbtn cream">‹</button><button class="ar r pbtn cream">›</button><div class="nav">'+c.covers.map(function(){return '<i></i>';}).join("")+'</div>':'')+'</div>'+
+   '<div class="info panel">'+(G.specialDay(c)?'<div class="sday">'+G.specialDay(c).label+'</div>':'')+'<h1>'+G.esc(G.L(c,"name"))+(c.series?'<a href="'+G.link("series.html?id="+c.series)+'">'+G.badge(c.series)+'</a>':'')+'</h1>'+
+     '<div class="meta">'+[c.birthday?G.t("生日 {d}",{d:G.bday(c)}):"", G.t("{s}居民",{s:G.SEASONS[S].name}), c.series?'<a href="'+G.link("series.html?id="+c.series)+'">'+G.esc(G.L(SERIES[c.series],"name"))+'</a>':G.t("單人角色"), c.launch?G.t("{d} 上架2",{d:c.launch.replace(/-/g,"/")}):""].filter(Boolean).join("・")+'</div>'+
+     '<p class="tl">'+G.esc(G.L(c,"tagline"))+'</p><p class="intro">'+G.esc(G.L(c,"intro"))+'</p>'+
+     (c.openings&&c.openings.length?'<h2>'+G.t("開場選擇")+'</h2><div class="ops">'+c.openings.map(function(o){return '<div class="op"><b>'+G.esc(G.L(o,"title"))+'</b>'+G.esc(G.L(o,"desc"))+'</div>';}).join("")+'</div>':'')+
+     (links.length?'<h2>'+G.t("去找他聊天")+'</h2><div class="links">'+links.map(function(p,i){return '<a class="pbtn'+(i?' pink':'')+'" href="'+L[p[0]]+'" target="_blank" rel="noopener">'+p[1]+'</a>';}).join("")+'</div>':'')+
+     '<h2>'+G.t("澆水")+'</h2><div class="water"><div class="pot"><span class="drop"></span><span id="fl"></span><em id="stg"></em></div><div style="flex:1"><div class="prog"><i id="bar"></i></div><p id="wtx"></p><button class="pbtn" id="wbtn">'+G.t("澆水")+'</button><div class="gfs" id="gf"></div><div class="wh" id="wh"></div></div></div>'+
+     (sib.length?'<h2>'+G.t("同系列的角色")+'</h2><div class="sib">'+sib.map(function(x){return '<a href="'+G.link("character.html?id="+x.id)+'"><img class="px" src="'+G.img(x,x.pixel)+'" alt="">'+G.esc(G.L(x,"name"))+'</a>';}).join("")+'</div>':'')+
+   '</div></div>';
+
+  /* 輪播 */
+  var imgs=root.querySelectorAll(".frame img"), dots=root.querySelectorAll(".nav i"), cur=0, tm;
+  function show(i){cur=(i+imgs.length)%imgs.length;[].forEach.call(imgs,function(m,k){m.classList.toggle("on",k===cur);});[].forEach.call(dots,function(d,k){d.classList.toggle("on",k===cur);});}
+  function rs(){clearInterval(tm); if(imgs.length>1) tm=setInterval(function(){show(cur+1);},4500);}
+  [].forEach.call(dots,function(d,k){d.addEventListener("click",function(){show(k);rs();});});
+  var al=root.querySelector(".ar.l"), ar=root.querySelector(".ar.r");
+  if(al){al.onclick=function(){show(cur-1);rs();}; ar.onclick=function(){show(cur+1);rs();};}
+  show(0); rs();
+
+  /* 澆水：每位角色一天一次（測試時網址加 ?water 可以無限澆） */
+  var W=G.load("water",{}), w=W[c.id]||{n:0,last:""}, WH=c.whispers||[], GF=c.gifts||[], ST=G.STAGES, FREE=G.param("water")!==null;
+  function draw(){
+    var st=G.stageOf(w.n), nx=ST[st+1];
+    document.getElementById("fl").innerHTML=G.plantSVG(c.flower||"#f3a7c1",st);
+    document.getElementById("stg").textContent=ST[st].name;
+    var lo=ST[st].at, hi=nx?nx.at:lo; document.getElementById("bar").style.width=(nx?((w.n-lo)/(hi-lo))*100:100)+"%";
+    var done=!FREE&&w.last===G.ymd(new Date());
+    document.getElementById("wtx").textContent=nx?((done?G.t("今天已經澆過水了，明天再來。"):(w.n?"":G.t("幫他澆點水吧。")))+(w.n?G.t("（共 {n} 次）",{n:w.n}):"")+G.t("　再澆 {n} 次會{v}",{n:nx.at-w.n,v:nx.v}))
+      :(G.t("花已經盛開了。你已經陪他澆了 {n} 天",{n:w.n})+(done?G.t("，明天見。"):G.t("。")));
+    document.getElementById("wbtn").setAttribute("aria-disabled",done?"true":"false");
+    document.getElementById("wh").innerHTML=WH.map(function(x){return w.n>=x.at?'<div>'+G.esc(G.L(x,"text"))+'</div>':'<div class="lock">'+G.t("澆水 {n} 次解鎖一句悄悄話",{n:x.at})+'</div>';}).join("");
+    document.getElementById("gf").innerHTML=GF.length?'<div class="gl">'+G.t("回禮")+'</div>'+GF.map(function(g,i){var ok=w.n>=g.at;return '<button class="gi'+(ok?'':' no')+'" data-g="'+i+'" title="'+(ok?G.esc(G.L(g,"name")):G.t("澆 {n} 次",{n:g.at}))+'"><span>'+G.itemHTML(c,g)+'</span><small>'+(ok?G.esc(G.L(g,"name")):G.t("澆 {n} 次",{n:g.at}))+'</small></button>';}).join(""):'';
+  }
+  function gift(g,isNew){
+    G.modal('<div style="text-align:center;min-width:240px"><h3>'+(isNew?G.t("{n} 送了你一樣東西",{n:G.esc(G.L(c,"name"))}):G.t("回禮"))+'</h3><div style="width:84px;margin:6px auto 10px">'+G.itemHTML(c,g)+'</div><b style="font-size:18px">'+G.esc(G.L(g,"name"))+'</b><p style="line-height:1.8">'+G.esc(G.L(g,"text"))+'</p>'+(isNew?'<small style="color:#8a5a5e">'+G.t("收進溫室的「收到的禮物」了")+'</small>':'')+'</div>');
+  }
+  document.getElementById("gf").addEventListener("click",function(e){var b=e.target.closest("[data-g]");if(!b||b.classList.contains("no"))return;gift(GF[+b.getAttribute("data-g")],false);});
+  document.getElementById("wbtn").addEventListener("click",function(){
+    if(!FREE&&w.last===G.ymd(new Date())) return;
+    var before=G.stageOf(w.n);
+    w.n++; w.last=G.ymd(new Date()); W[c.id]=w; G.save("water",W);
+    var d=root.querySelector(".drop"); d.classList.remove("go"); void d.offsetWidth; d.classList.add("go");
+    setTimeout(function(){
+      draw();
+      var pot=document.querySelector(".pot"); if(G.stageOf(w.n)>before){pot.classList.remove("grow");void pot.offsetWidth;pot.classList.add("grow");}
+      var g=GF.filter(function(x){return x.at===w.n;})[0]; if(g) setTimeout(function(){gift(g,true);},600);
+    },500);
+  });
+  draw();
+}
+</script>
+</body>
+</html>

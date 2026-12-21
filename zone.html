@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花區｜YUI's Garden</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+html,body{height:100%;overflow:hidden;background:#7fae4b}
+.bar{position:fixed;left:0;right:100px;top:0;z-index:950;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar .sp{flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:13px;padding:4px 10px;border:3px solid var(--ink);background:var(--cream);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.chip.on{background:var(--dpink);color:#fff}
+.chip .badge{width:18px;height:18px;font-size:10px}
+.view{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.scene{position:relative;width:min(100vw,177.7vh);aspect-ratio:16/9;container-type:inline-size}
+.scene img.bg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:filter .6s}
+body.sleep .scene img.bg{filter:saturate(.55) brightness(.95)}
+.fl{position:absolute;width:9%;transform:translate(-50%,-92%);border:0;background:none;padding:0;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.fl svg{display:block;width:100%}
+.fl:hover{transform:translate(-50%,-92%) scale(1.18);z-index:5}
+.fl.dim{opacity:.18;pointer-events:none}
+.fl .tag{position:absolute;left:50%;bottom:104%;transform:translateX(-50%);white-space:nowrap;font-size:max(11px,.85cqw);padding:1px 6px;opacity:0;transition:opacity .2s;pointer-events:none;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+.fl:hover .tag,.fl.bd .tag{opacity:1}
+.fl .rib{position:absolute;left:38%;top:62%;display:flex;align-items:center}
+.fl .rib i{display:block;width:.9cqw;height:.45cqw;background:var(--c);border:.12cqw solid var(--ink)}
+.fl .rib .badge{width:1.5cqw;height:1.5cqw;font-size:.75cqw;border-width:.12cqw;margin-left:-.1cqw}
+.fl.bd svg{animation:pop 1.2s ease-in-out infinite}
+@keyframes pop{50%{transform:translateY(-6%)}}
+.fl.bd::after{content:"✦";position:absolute;right:-10%;top:-4%;color:#f5c842;font-size:1.4cqw;text-shadow:0 0 4px #fff;animation:tw 1s steps(2) infinite}
+@keyframes tw{50%{opacity:.2}}
+.note{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);font-size:max(12px,1cqw);padding:.3em .9em;white-space:nowrap}
+.pager{position:absolute;top:50%;transform:translateY(-50%);font-size:20px;padding:4px 10px}
+.pager.l{left:1%}.pager.r{right:1%}
+/* 角色小卡 */
+.cc{display:flex;gap:16px;align-items:flex-start;min-width:min(440px,80vw)}
+.cc .av{width:150px;height:150px;border:3px solid var(--ink);image-rendering:pixelated;flex:none;animation:avp .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes avp{from{transform:scale(.6)}}
+.cc h3{margin:0 0 4px}
+.cc small{display:block;color:#8a5a5e;margin-bottom:8px}
+.cc p{line-height:1.7;margin:0 0 12px}
+@media (max-width:520px){.cc{flex-direction:column;align-items:center;text-align:center}}
+body.portrait .view{overflow-x:auto;overflow-y:hidden;justify-content:flex-start;align-items:flex-end;padding-bottom:4vh}
+body.portrait .scene{width:auto;height:72vh;flex:none}
+</style>
+</head>
+<body>
+<div class="bar"><a class="pbtn cream" id="back"></a><span class="chips" id="seasons"></span><span class="sp"></span><span class="chips" id="filters"></span></div>
+<div class="view"><div class="scene" id="scene"><img class="bg" id="bg" alt=""></div></div>
+<script src="data.js"></script>
+<script src="assets/common.js"></script>
+<script>
+G.init();
+var S=G.param("s"); if(!G.SEASONS[S]) S=G.currentSeason();
+var NOW=G.currentSeason(), sleeping=S!==NOW, Z=G.SEASONS[S];
+document.title=Z.name+"｜YUI's Garden";
+document.getElementById("bg").src="img/zone/"+S+".jpg";
+document.getElementById("back").textContent=G.t("← 回廣場");
+document.getElementById("back").href=G.link("plaza.html?from="+S);
+if(sleeping) document.body.classList.add("sleep");
+
+/* 季節切換 */
+document.getElementById("seasons").innerHTML=Object.keys(G.SEASONS).map(function(k){return '<a class="chip'+(k===S?' on':'')+'" href="'+G.link("zone.html?s="+k)+'">'+G.t({spring:"春",summer:"夏",autumn:"秋",winter:"冬"}[k])+'</a>';}).join("");
+
+/* 18 個土坑（四張花區背景的位置相同，單位：% ） */
+var SLOTS=[[307,319],[518,319],[729,319],[946,319],[1156,319],[1364,319],[294,479],[511,479],[727,479],[948,479],[1162,479],[1378,479],[289,654],[507,654],[725,655],[948,655],[1164,655],[1383,655]]
+  .map(function(p){return [p[0]/1672*100,(p[1]+8)/941*100];});
+
+var ORDER={1:13,2:14}; function mkey(c){var b=c.birthday||c.launch.slice(5);var m=+b.split("-")[0],d=+b.split("-")[1];return (ORDER[m]||m)*40+d;}
+var list=G.live().filter(function(c){return G.seasonOf(c)===S;}).sort(function(a,b){return mkey(a)-mkey(b);});
+var td=new Date(), tdk=("0"+(td.getMonth()+1)).slice(-2)+"-"+("0"+td.getDate()).slice(-2);
+var page=0, pages=Math.max(1,Math.ceil(list.length/18)), filter="all";
+
+/* 系列篩選 */
+var sids=[]; list.forEach(function(c){ if(c.series&&sids.indexOf(c.series)<0) sids.push(c.series); });
+var hasSolo=list.some(function(c){return !c.series;});
+var fbox=document.getElementById("filters");
+if(sids.length){
+  fbox.innerHTML='<button class="chip on" data-f="all">'+G.t("全部")+'</button>'+(hasSolo?'<button class="chip" data-f="solo">'+G.t("單人")+'</button>':'')+
+    sids.map(function(s){return '<button class="chip" data-f="'+s+'">'+G.badge(s)+G.esc(G.L(SERIES[s],"name"))+'</button>';}).join("");
+  fbox.addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(!b)return;filter=b.getAttribute("data-f");
+    [].forEach.call(fbox.children,function(x){x.classList.toggle("on",x===b);}); apply();});
+}
+function apply(){[].forEach.call(document.querySelectorAll(".fl"),function(f){var c=G.byId(f.getAttribute("data-id"));
+  var ok=filter==="all"||(filter==="solo"?!c.series:c.series===filter); f.classList.toggle("dim",!ok);});}
+
+var scene=document.getElementById("scene");
+function render(){
+  [].forEach.call(scene.querySelectorAll(".fl,.note,.pager"),function(n){n.remove();});
+  list.slice(page*18,page*18+18).forEach(function(c,i){
+    var b=document.createElement("button"), sd=G.specialDay(c), isBd=!!sd; b.className="fl"+(isBd?" bd":""); b.setAttribute("data-id",c.id);
+    b.style.left=SLOTS[i][0]+"%"; b.style.top=SLOTS[i][1]+"%";
+    var rib=c.series?'<span class="rib" style="--c:'+SERIES[c.series].color+'"><i></i>'+G.badge(c.series)+'</span>':'';
+    b.innerHTML=G.flowerSVG(c.flower||"#f3a7c1",sleeping&&!isBd)+rib+'<span class="tag panel">'+(sd?sd.label+"・":"")+G.esc(G.L(c,"name"))+'</span>';
+    b.addEventListener("click",function(){open(c);}); scene.appendChild(b);
+  });
+  var n=document.createElement("div"); n.className="note panel";
+  n.textContent=!list.length?G.t("這一區還沒有角色住進來"):(sleeping?G.t("這一區正在休眠，{r}會再開花・還是可以點點看",{r:Z.range}):G.t("{s}・{r}生日的角色",{s:Z.name,r:Z.range}));
+  scene.appendChild(n);
+  if(pages>1){
+    if(page>0){var l=document.createElement("button");l.className="pager l pbtn cream";l.textContent="←";l.onclick=function(){page--;render();};scene.appendChild(l);}
+    if(page<pages-1){var r=document.createElement("button");r.className="pager r pbtn cream";r.textContent="→";r.onclick=function(){page++;render();};scene.appendChild(r);}
+  }
+  apply();
+}
+render();
+function layout(){var p=innerWidth<innerHeight;document.body.classList.toggle("portrait",p);if(p){var v=document.querySelector(".view");v.scrollLeft=(v.scrollWidth-v.clientWidth)/2;}}
+addEventListener("resize",layout); layout();
+
+function open(c){
+  G.meet(c.id);
+  G.modal('<div class="cc"><img class="av px" src="'+G.img(c,c.pixel)+'" alt="'+G.esc(G.L(c,"name"))+'"><div><h3>'+G.esc(G.L(c,"name"))+' '+(c.series?'<a href="'+G.link("series.html?id="+c.series)+'">'+G.badge(c.series)+'</a>':'')+'</h3>'+
+    '<small>'+(c.birthday?G.t("生日 {d}",{d:G.bday(c)})+"・":"")+(c.series?G.esc(G.L(SERIES[c.series],"name")):G.t("單人角色"))+'</small><p>'+G.esc(G.L(c,"tagline"))+'</p><a class="pbtn" href="'+G.link("character.html?id="+c.id)+'">'+G.t("認識他")+'</a></div></div>');
+}
+</script>
+</body>
+</html>

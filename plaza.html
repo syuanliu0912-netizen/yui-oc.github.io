@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>噴水池廣場｜YUI's Garden</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+html,body{height:100%;overflow:hidden;background:#97c459}
+#view{position:fixed;inset:0;overflow:hidden;cursor:pointer;touch-action:none}
+#world{position:absolute;left:0;top:0;width:1536px;height:1024px;transform-origin:0 0;will-change:transform}
+#world .map{position:absolute;inset:0;width:100%;height:100%}
+.shadow{position:absolute;border-radius:50%;background:rgba(60,90,30,.3);transform:translate(-50%,-50%);pointer-events:none}
+.prop{position:absolute;transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1),filter .25s;cursor:pointer}
+.prop img{display:block;width:100%;height:100%;pointer-events:none}
+.prop.sleep img{filter:saturate(.6) brightness(.96)}
+.prop:hover,.prop.near{transform:scale(1.07);filter:brightness(1.06) drop-shadow(0 0 6px rgba(255,246,228,.9))}
+.prop .mark{position:absolute;left:50%;top:-6px;transform:translateX(-50%);background:var(--dpink);color:#fff;border:2px solid var(--ink);font-size:12px;font-weight:700;padding:0 6px;animation:bob 1s steps(2) infinite;white-space:nowrap}
+@keyframes bob{50%{margin-top:-4px}}
+.post{position:absolute;width:80px;transform:translate(-50%,-100%);pointer-events:none}
+.post img{display:block;width:100%}
+.post span{position:absolute;left:12%;right:12%;top:14%;height:40%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;line-height:1.1;color:#6b3a22}
+.card{position:fixed;left:0;top:0;transform:translate(-50%,-100%) scale(.6);transform-origin:50% 100%;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s cubic-bezier(.3,1.6,.5,1);padding:8px 12px;text-align:center;white-space:nowrap;z-index:940;border-width:3px;box-shadow:3px 3px 0 var(--ink)}
+.card.show{opacity:1;transform:translate(-50%,-100%) scale(1);pointer-events:auto}
+.card b{display:block;font-size:15px;margin-bottom:2px}
+.card small{display:block;font-size:11px;color:#8a5a5e;margin-bottom:6px}
+.card .pbtn{font-size:12px;padding:3px 12px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+#cat{position:absolute;transform:translate(-50%,-100%);pointer-events:none}
+#cat.walk svg{animation:hop .28s steps(2) infinite}
+@keyframes hop{50%{transform:translateY(-5px)}}
+#cat .sh{position:absolute;left:8%;right:8%;bottom:-4px;height:8px;border-radius:50%;background:rgba(40,70,20,.35)}
+#target{position:absolute;width:22px;height:22px;transform:translate(-50%,-50%);border:3px solid var(--cream);border-radius:50%;opacity:0;pointer-events:none;z-index:4000}
+#target.on{animation:ping .6s ease-out}
+@keyframes ping{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
+.hud{position:fixed;left:12px;bottom:12px;padding:8px 12px;font-size:13px;line-height:1.6;z-index:950;transition:opacity 1s}
+.hud.gone{opacity:0;pointer-events:none}
+/* 花束 */
+.bq{text-align:center;min-width:260px}
+.bq .wrap{position:relative;width:180px;height:200px;margin:0 auto 6px}
+.bq .wrap .fl{position:absolute;width:56px}
+.bq .wrap .paper{position:absolute;left:40px;top:86px;width:100px;height:110px;background:#c98b5a;clip-path:polygon(0 0,100% 0,62% 100%,38% 100%);border-top:4px solid var(--ink)}
+.bq .wrap .rb{position:absolute;left:72px;top:150px;width:36px;height:14px;background:var(--dpink);border:3px solid var(--ink)}
+.bq .av{width:64px;border:3px solid var(--ink);vertical-align:middle;margin-right:8px}
+.bq p{margin:10px 0 14px;line-height:1.7}
+/* 長椅 */
+.about{display:flex;gap:14px;align-items:flex-start}
+.about img{width:110px;border:3px solid var(--ink)}
+.about p{margin:0 0 10px;line-height:1.8;white-space:pre-line}
+.about .ln{display:flex;gap:8px;flex-wrap:wrap}
+/* 溫室 */
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{font:inherit;font-size:14px;padding:5px 12px;border:3px solid var(--ink);background:var(--warm);color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--dpink);color:#fff}
+.herb{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;min-width:min(440px,80vw)}
+.herb .pg{background:#fffaf0;border:2px solid var(--ink);padding:8px 6px;text-align:center;font-size:12px;cursor:pointer}
+.herb .pg svg{width:48px;display:block;margin:0 auto 4px;transform:rotate(-12deg)}
+.herb .pg.no{cursor:default;color:#b9a3a5}
+.herb .pg.no svg{filter:grayscale(1) opacity(.35)}
+.mail{min-width:min(440px,80vw)}
+.mail .it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:2px solid var(--ink);background:#fffaf0;margin-bottom:8px;cursor:pointer}
+.mail .it.new::before{content:"";width:10px;height:10px;background:var(--dpink);border:2px solid var(--ink);flex:none}
+.mail .it span{flex:1}
+.letter{white-space:pre-line;line-height:1.9;background:#fffaf0;border:2px dashed var(--ink);padding:14px;margin:10px 0}
+/* 許願池 */
+#wish{position:fixed;inset:0;background:rgba(40,60,90,.55);display:none;align-items:center;justify-content:center;z-index:1000}
+#wish.on{display:flex}
+.pool{position:relative;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#8fd3ef 0%,#5bb4dc 60%,#3f8fc0 100%);border:8px solid #e8d2b0;box-shadow:0 0 0 4px var(--ink);overflow:hidden}
+.coin{position:absolute;left:50%;top:-40px;width:24px;height:24px;margin-left:-12px;background:#f5c842;border:3px solid #a8742a;border-radius:50%;animation:drop .7s cubic-bezier(.5,0,1,1) forwards}
+@keyframes drop{to{top:128px;transform:scale(.6);opacity:.3}}
+.rip{position:absolute;left:50%;top:50%;width:20px;height:20px;border:3px solid rgba(255,255,255,.85);border-radius:50%;transform:translate(-50%,-50%);opacity:0}
+.rip.go{animation:rip 1.4s ease-out forwards}
+@keyframes rip{0%{opacity:1;width:20px;height:20px}100%{opacity:0;width:240px;height:240px}}
+.face{position:absolute;left:50%;top:50%;width:120px;height:120px;transform:translate(-50%,-50%);opacity:0;filter:blur(6px);transition:opacity 1.2s,filter 1.2s;border-radius:50%;overflow:hidden}
+.face img{width:100%;height:100%;image-rendering:pixelated;opacity:.85;mix-blend-mode:luminosity}
+.face.on{opacity:1;filter:blur(0)}
+.wcard{position:absolute;left:50%;top:calc(50% + 160px);transform:translateX(-50%);padding:12px 16px;width:290px;text-align:center;opacity:0;transition:opacity .5s}
+.wcard.on{opacity:1}
+.wcard b{display:block;font-size:17px;margin-bottom:6px}
+.wcard p{white-space:pre-line;margin:0 0 10px;font-size:14px;line-height:1.6}
+@media (max-width:700px){.card{left:50%!important;top:auto!important;bottom:18px;transform:translate(-50%,0) scale(.6);transform-origin:50% 100%}.card.show{transform:translate(-50%,0) scale(1)}.hud{bottom:auto;top:12px}}
+
+/* 花叢小東西 */
+.bush{position:absolute;width:76px;height:60px;transform:translate(-50%,-60%);cursor:pointer;border-radius:50%}
+.bush.has{animation:rustle 3.2s infinite}
+.bush.has::after{content:"";position:absolute;left:50%;top:10%;width:6px;height:6px;background:#fff6e4;box-shadow:0 0 6px 3px rgba(255,246,228,.9);border-radius:50%;opacity:0;animation:spark 3.2s infinite}
+@keyframes rustle{0%,80%,100%{transform:translate(-50%,-60%)}84%{transform:translate(-54%,-60%) rotate(-4deg)}88%{transform:translate(-46%,-60%) rotate(4deg)}92%{transform:translate(-52%,-60%)}}
+@keyframes spark{0%,78%,100%{opacity:0}86%{opacity:1}}
+.bush .leaf{position:absolute;inset:0;background:radial-gradient(circle at 35% 45%,rgba(255,255,255,0) 60%,transparent 61%)}
+.pop{position:absolute;width:34px;transform:translate(-50%,-50%);pointer-events:none;z-index:4500;animation:popup 1s cubic-bezier(.3,1.6,.5,1) forwards}
+.pop svg,.pop img{display:block;width:100%;filter:drop-shadow(2px 2px 0 rgba(90,50,54,.35))}
+@keyframes popup{0%{transform:translate(-50%,-20%) scale(.3);opacity:0}60%{transform:translate(-50%,-160%) scale(1.15);opacity:1}100%{transform:translate(-50%,-140%) scale(1)}}
+.found{text-align:center;min-width:260px}
+.found .ic{width:84px;margin:6px auto 10px}
+.found .ic svg,.found .ic img{display:block;width:100%}
+.found p{line-height:1.8;margin:8px 0 12px}
+.found .who{font-size:14px;color:#8a5a5e;margin-bottom:12px}
+.lost{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;min-width:min(440px,80vw)}
+.lost .pg{background:#fffaf0;border:2px solid var(--ink);padding:8px 6px;text-align:center;font-size:12px;cursor:pointer;line-height:1.5}
+.lost .pg .ic{width:40px;margin:0 auto 4px}
+.lost .pg .ic svg,.lost .pg .ic img{display:block;width:100%}
+.lost .pg.no{cursor:default;color:#b9a3a5}
+.lost .pg.no .ic{filter:brightness(0) opacity(.15)}
+</style>
+</head>
+<body>
+<div id="view"><div id="world"><img class="map" src="img/plaza/map.jpg" alt="花園廣場"></div></div>
+<div class="hud panel" id="hud"></div>
+<div class="toast panel" id="toast"></div>
+<div id="wish"><div style="position:relative"><div class="pool"><div class="rip"></div><div class="rip"></div><div class="face"><img alt=""></div></div>
+<div class="wcard panel"><b></b><p></p><button class="pbtn" id="keep">收下</button></div></div></div>
+<script src="data.js"></script>
+<script src="assets/common.js"></script>
+<script>
+G.init();
+document.getElementById("hud").innerHTML=G.t("點地上或點地點，小黑貓會走過去")+"<br>"+G.t("電腦也可以用方向鍵／WASD");
+document.getElementById("keep").textContent=G.t("收下");
+var MW=1536, MH=1024, ZOOM=1.5, NOW=G.currentSeason(), LIVE=G.live();
+function countIn(s){return LIVE.filter(function(c){return G.seasonOf(c)===s;}).length;}
+function zoneDesc(s){var z=G.SEASONS[s];return G.t("{r}生日的角色・住了 {n} 位",{r:z.range,n:countIn(s)})+(s===NOW?G.t("・當季"):"");}
+var SPOTS=[
+ {id:"fountain",name:G.t("許願池"),desc:G.t("丟一枚硬幣，看看今天誰出現"),btn:G.t("丟一枚硬幣"),x:768,by:640,w:400,h:375,sx:935,sy:660,act:function(){makeWish();}},
+ {id:"green",name:G.t("溫室"),desc:G.t("押花冊和角色寄來的信"),x:760,by:220,w:300,h:261,sx:880,sy:215,act:function(){greenhouse();}},
+ {id:"spring",name:G.SEASONS.spring.name,desc:zoneDesc("spring"),x:318,by:300,w:300,h:261,sx:435,sy:272},
+ {id:"summer",name:G.SEASONS.summer.name,desc:zoneDesc("summer"),x:1215,by:300,w:300,h:257,sx:1330,sy:272},
+ {id:"stall",name:G.t("花束攤"),desc:G.t("今天的花束是誰呢"),btn:G.t("看今天的花束"),x:190,by:600,w:270,h:262,sx:305,sy:600,act:function(){bouquet();}},
+ {id:"bench",name:G.t("長椅"),desc:G.t("花園的主人 {n}",{n:SITE.owner}),btn:G.t("坐一下"),x:1340,by:600,w:270,h:228,sx:1445,sy:600,act:function(){bench();}},
+ {id:"winter",name:G.SEASONS.winter.name,desc:zoneDesc("winter"),x:345,by:910,w:300,h:257,sx:470,sy:900},
+ {id:"autumn",name:G.SEASONS.autumn.name,desc:zoneDesc("autumn"),x:1175,by:910,w:300,h:258,sx:1305,sy:900},
+ {id:"gate",name:G.t("回大門"),desc:G.t("看新上架和預告"),btn:G.t("走出去"),x:768,by:1000,w:0,h:0,sx:845,sy:1000,act:function(){G.go("index.html");}}
+];
+SPOTS.forEach(function(s){ if(G.SEASONS[s.id]&&!s.act){ s.act=function(){G.go("zone.html?s="+s.id);}; } });
+
+var world=document.getElementById("world"), view=document.getElementById("view");
+function el(tag,cls,html){var d=document.createElement(tag);if(cls)d.className=cls;if(html)d.innerHTML=html;world.appendChild(d);return d;}
+SPOTS.forEach(function(s){
+  if(s.w){
+    var sh=el("div","shadow"); sh.style.left=s.x+"px"; sh.style.top=(s.by-s.w*0.03)+"px"; sh.style.width=(s.w*0.85)+"px"; sh.style.height=(s.w*0.16)+"px";
+    var p=el("div","prop"+(G.SEASONS[s.id]&&s.id!==NOW?" sleep":""),'<img src="img/plaza/'+s.id+'.png" alt="'+s.name+'">'); p.style.left=(s.x-s.w/2)+"px"; p.style.top=(s.by-s.h)+"px"; p.style.width=s.w+"px"; p.style.height=s.h+"px"; p.style.zIndex=Math.round(s.by);
+    p.addEventListener("pointerdown",function(e){e.stopPropagation();goTo(s.x,s.by+25);});
+    s.el=p;
+  }
+  var post=el("div","post",'<img src="img/plaza/signpost.png" alt=""><span>'+s.name+'</span>'); post.style.left=s.sx+"px"; post.style.top=s.sy+"px"; post.style.zIndex=Math.round(Math.max(s.sy,s.by))+5;
+  var c=document.createElement("div"); c.className="card panel"; document.body.appendChild(c); c.innerHTML=('<b>'+s.name+'</b><small>'+s.desc+'</small><button class="pbtn">'+(s.btn||G.t("進去"))+'</button>');
+  c.querySelector("button").addEventListener("click",function(e){e.stopPropagation(); s.act();});
+  c.addEventListener("pointerdown",function(e){e.stopPropagation();});
+  s.card=c;
+});
+function spot(id){for(var i=0;i<SPOTS.length;i++)if(SPOTS[i].id===id)return SPOTS[i];}
+
+/* 小黑貓 */
+var CAT=["..o..........o..",".oko........oko.",".okro......orko.",".okkoowpwoookko.","okkkkpywypkkkkko","okkkkkpwpkkkkkko","okkkeekkkkeekkko","okkkkkknnkkkkkko","okrrkkkkkkkkrrko","okkkkkkkkkkkkkko",".okkkkkkkkkkkko.","..okkokkkkokko..","...oo.oooo.oo..."];
+var PAL={o:"#2a2024",k:"#3b3035",p:"#f3a7c1",w:"#fff6e4",y:"#f5c842",e:"#fbe0ea",n:"#f3a7c1",r:"#e57ea3"};
+function svg(rows,s){var r="";rows.forEach(function(row,y){for(var x=0;x<row.length;x++){var c=row[x];if(c!==".")r+='<rect x="'+x*s+'" y="'+y*s+'" width="'+s+'" height="'+s+'" fill="'+PAL[c]+'"/>';}});return '<svg width="'+rows[0].length*s+'" height="'+rows.length*s+'" shape-rendering="crispEdges">'+r+'</svg>';}
+var cat=el("div",null,'<span class="sh"></span>'+svg(CAT,3)); cat.id="cat"; var catSvg=cat.querySelector("svg");
+var tgt=el("div"); tgt.id="target";
+
+/* 從花區回來就站在那一區前面 */
+var from=G.param("from"), fs=from&&spot(from);
+var px=fs?fs.x:768, py=fs?fs.by+30:960, tx=px, ty=fs?py:840, keys={};
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(function(){t.style.display="none";},2000);}
+function goTo(x,y){tx=Math.max(30,Math.min(MW-30,x)); ty=Math.max(60,Math.min(MH-10,y)); tgt.style.left=tx+"px"; tgt.style.top=ty+"px"; tgt.classList.remove("on"); void tgt.offsetWidth; tgt.classList.add("on");}
+view.addEventListener("pointerdown",function(e){var r=view.getBoundingClientRect(); goTo((e.clientX-r.left-camX)/ZOOM,(e.clientY-r.top-camY)/ZOOM);});
+addEventListener("keydown",function(e){keys[e.key.toLowerCase()]=1;});
+addEventListener("keyup",function(e){keys[e.key.toLowerCase()]=0;});
+setTimeout(function(){document.getElementById("hud").classList.add("gone");},7000);
+
+var camX=0,camY=0,last=performance.now(),first=true;
+function frame(t){
+  var dt=Math.min(.05,(t-last)/1000); last=t; var sp=240*dt;
+  var kx=(keys["arrowright"]||keys["d"]?1:0)-(keys["arrowleft"]||keys["a"]?1:0), ky=(keys["arrowdown"]||keys["s"]?1:0)-(keys["arrowup"]||keys["w"]?1:0);
+  var moving=false, dx=0;
+  if(!document.querySelector(".modal")&&(kx||ky)){pendingBush=null;var l=Math.hypot(kx,ky);px+=kx/l*sp;py+=ky/l*sp;tx=px;ty=py;moving=true;dx=kx;}
+  else{var ddx=tx-px, ddy=ty-py, dist=Math.hypot(ddx,ddy); if(dist>2){var st=Math.min(sp,dist);px+=ddx/dist*st;py+=ddy/dist*st;moving=true;dx=ddx;}}
+  px=Math.max(30,Math.min(MW-30,px)); py=Math.max(60,Math.min(MH-10,py));
+  checkBush();
+  cat.style.left=px+"px"; cat.style.top=py+"px"; cat.style.zIndex=Math.round(py)+1; cat.classList.toggle("walk",moving);
+  if(dx<-0.5) catSvg.style.transform="scaleX(-1)"; else if(dx>0.5) catSvg.style.transform="";
+  var near=null,best=1e9; SPOTS.forEach(function(s){var d=Math.hypot(s.x-px,(s.by-20)-py);var r=s.w?Math.max(150,s.w*0.6):110;if(d<r&&d<best){best=d;near=s;}});
+  SPOTS.forEach(function(s){s.card.classList.toggle("show",s===near); if(s.el) s.el.classList.toggle("near",s===near);});
+  var vw=view.clientWidth, vh=view.clientHeight, z=Math.max(vw<700?1.1:1.5, vw/MW, vh/MH); ZOOM=z;
+  var wantX=Math.min(0,Math.max(vw-MW*z,vw/2-px*z)), wantY=Math.min(0,Math.max(vh-MH*z,vh/2-py*z));
+  var k=first?1:Math.min(1,dt*6); first=false; camX+=(wantX-camX)*k; camY+=(wantY-camY)*k;
+  world.style.transform="translate("+camX+"px,"+camY+"px) scale("+z+")";
+  if(near){ near.card.style.left=(camX+near.sx*z)+"px"; near.card.style.top=(camY+(near.sy-100)*z)+"px"; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+
+/* ---------- 花叢裡的小東西：每天藏幾樣，同一天所有人一樣 ---------- */
+var BUSHES=[[536,184],[1006,172],[430,430],[1114,430],[500,596],[1066,636],[216,330],[1320,346],[158,682],[1364,694],[610,826],[906,802]];
+var TR=LIVE.filter(function(c){return c.trinket;}), todayKey=G.ymd(new Date()), hidden=[];
+(function(){
+  var pool=TR.slice(), spots=BUSHES.map(function(b,i){return i;}), n=Math.min(SITE.trinketsPerDay||3,pool.length);
+  for(var k=0;k<n;k++){
+    var ci=G.hash(todayKey+"|tc"+k)%pool.length, si=G.hash(todayKey+"|ts"+k)%spots.length;
+    hidden.push({c:pool[ci],b:BUSHES[spots[si]]}); pool.splice(ci,1); spots.splice(si,1);
+  }
+})();
+var pendingBush=null;
+function foundToday(id){var f=G.load("found",{});return f[id]&&f[id].last===todayKey;}
+hidden.forEach(function(h){
+  var d=el("div","bush"+(foundToday(h.c.id)?"":" has")); d.style.left=h.b[0]+"px"; d.style.top=h.b[1]+"px"; d.style.zIndex=h.b[1];
+  d.addEventListener("pointerdown",function(e){e.stopPropagation(); goTo(h.b[0],h.b[1]+26); pendingBush=h;});
+  h.el=d;
+});
+/* 沒藏東西的花叢點了也會沙沙動一下 */
+BUSHES.forEach(function(b){
+  if(hidden.some(function(h){return h.b===b;})) return;
+  var d=el("div","bush"); d.style.left=b[0]+"px"; d.style.top=b[1]+"px"; d.style.zIndex=b[1];
+  d.addEventListener("pointerdown",function(e){e.stopPropagation(); goTo(b[0],b[1]+26); pendingBush={empty:true,b:b,el:d};});
+});
+function checkBush(){
+  if(!pendingBush) return; var h=pendingBush;
+  if(Math.hypot(px-h.b[0],py-(h.b[1]+26))>40) return;
+  pendingBush=null;
+  if(h.empty||foundToday(h.c.id)){ h.el.animate([{transform:"translate(-50%,-60%)"},{transform:"translate(-54%,-60%) rotate(-5deg)"},{transform:"translate(-46%,-60%) rotate(5deg)"},{transform:"translate(-50%,-60%)"}],{duration:400}); if(h.empty) toast(G.t("沙沙……什麼都沒有")); return; }
+  var c=h.c, f=G.load("found",{}), first=!f[c.id]; f[c.id]={first:(f[c.id]&&f[c.id].first)||todayKey,last:todayKey}; G.save("found",f);
+  h.el.classList.remove("has");
+  var pop=el("div","pop",G.trinketHTML(c)); pop.style.left=h.b[0]+"px"; pop.style.top=h.b[1]+"px";
+  setTimeout(function(){pop.remove(); showFound(c,first);},900);
+}
+function showFound(c,first,book){
+  var met=G.load("met",{})[c.id], t=c.trinket;
+  G.modal('<div class="found"><h3>'+(book?G.t("失物招領"):first?G.t("你在花叢裡撿到了東西"):G.t("又在花叢裡撿到了"))+'</h3><div class="ic">'+G.trinketHTML(c)+'</div><b style="font-size:18px">'+G.esc(G.L(t,"name"))+'</b><p>'+G.esc(G.L(t,"text"))+'</p>'+
+    (met?'<div class="who">'+G.t("好像是 {n} 的東西",{n:G.esc(G.L(c,"name"))})+'</div><a class="pbtn" href="'+G.link("character.html?id="+c.id)+'">'+G.t("拿去還他")+'</a>'
+        :'<div class="who">'+G.t("這是誰的呢……")+'<br>'+G.t("認識更多角色，也許就知道了")+'</div><button class="pbtn cream" onclick="this.closest(\'.modal\').close()">'+G.t("先收著")+'</button>')+
+    (book?'':'<div style="font-size:12px;margin-top:12px;color:#8a5a5e">'+G.t("收進溫室的「失物招領」了")+'</div>')+'</div>');
+}
+
+/* ---------- 信箱提示 ---------- */
+function letters(){return LIVE.filter(function(c){return c.letter&&G.parseDate(c.letter.date)<=G.today();}).sort(function(a,b){return a.letter.date<b.letter.date?1:-1;});}
+function unread(){var r=G.load("read",{});return letters().filter(function(c){return !r[c.id];}).length;}
+function markMail(){var g=spot("green").el, m=g.querySelector(".mark"), n=unread(); if(n&&!m){m=document.createElement("span");m.className="mark";g.appendChild(m);} if(m){ if(n) m.textContent="✉ "+n; else m.remove(); }}
+markMail();
+
+/* ---------- 花束攤 ---------- */
+function bouquet(){
+  var c=G.daily(LIVE,"bouquet"); if(!c){toast(G.t("花束攤今天沒開"));return;}
+  G.meet(c.id);
+  var fl=[[20,30,-18],[62,4,0],[104,30,18],[40,58,-8],[86,58,8]].map(function(p){return '<span class="fl" style="left:'+p[0]+'px;top:'+p[1]+'px;transform:rotate('+p[2]+'deg)">'+G.flowerSVG(c.flower||"#f3a7c1")+'</span>';}).join("");
+  G.modal('<div class="bq"><h3>'+G.t("今天的花束")+'</h3><div class="wrap">'+fl+'<span class="paper"></span><span class="rb"></span></div>'+
+    '<div><img class="av px" src="'+G.img(c,c.pixel)+'" alt="">'+'<b style="font-size:18px">'+G.esc(c.name)+'</b> '+(c.series?G.badge(c.series):'')+'</div>'+
+    '<p>'+G.esc(G.L(c,"bouquet")||G.L(c,"tagline"))+'</p><a class="pbtn" href="'+G.link("character.html?id="+c.id)+'">'+G.t("認識他")+'</a></div>');
+}
+/* ---------- 長椅 ---------- */
+function bench(){
+  G.modal('<h3>'+G.t("花園的主人")+' '+G.esc(SITE.owner)+'</h3><div class="about"><img class="px" src="img/ui/yui.jpg" alt="'+G.esc(SITE.owner)+'"><div><p>'+G.esc(G.L(SITE,"about"))+'</p><div class="ln">'+
+    SITE.links.map(function(l){return '<a class="pbtn pink" '+(l.url?'href="'+l.url+'" target="_blank" rel="noopener"':'aria-disabled="true"')+'>'+G.esc(G.L(l,"label"))+'</a>';}).join("")+'</div></div></div>');
+}
+/* ---------- 溫室：押花冊＋信箱 ---------- */
+function greenhouse(tab){
+  var met=G.load("met",{}), got=LIVE.filter(function(c){return met[c.id];}).length;
+  var m=G.modal('<div class="tabs"><button data-t="herb">'+G.t("押花冊")+'</button><button data-t="mail">'+G.t("信箱")+(unread()?' ('+unread()+')':'')+'</button><button data-t="lost">'+G.t("失物招領")+'</button><button data-t="gift">'+G.t("收到的禮物")+'</button></div><div id="gh"></div>');
+  var box=m.querySelector("#gh");
+  function herb(){
+    box.innerHTML='<p style="margin:0 0 10px">'+G.t("遇見過的角色會變成押花，收進這本冊子。已收集 {a} / {b}",{a:got,b:LIVE.length})+'</p><div class="herb">'+
+      LIVE.map(function(c){var ok=met[c.id];return '<div class="pg'+(ok?'':' no')+'" '+(ok?'data-id="'+c.id+'"':'')+'>'+G.flowerSVG(c.flower||"#f3a7c1")+(ok?G.esc(c.name)+'<br><small>'+met[c.id]+'</small>':'？？？')+'</div>';}).join("")+'</div>';
+  }
+  function lost(){
+    var f=G.load("found",{}), got=TR.filter(function(c){return f[c.id];}).length;
+    box.innerHTML='<p style="margin:0 0 10px">'+G.t("廣場花叢裡撿到的東西都放在這裡。已撿到 {a} / {b}",{a:got,b:TR.length})+'</p><div class="lost">'+
+      TR.map(function(c){var ok=f[c.id], who=met[c.id]?G.t("{n} 的",{n:G.esc(G.L(c,"name"))}):G.t("？？？的");
+        return '<div class="pg'+(ok?'':' no')+'" '+(ok?'data-tr="'+c.id+'"':'')+'><div class="ic">'+G.trinketHTML(c)+'</div>'+(ok?who+'<br><b>'+G.esc(G.L(c.trinket,"name"))+'</b>':G.t("還沒撿到"))+'</div>';}).join("")+'</div>';
+  }
+  function gifts(){
+    var all=[], got=[];
+    LIVE.forEach(function(c){(c.gifts||[]).forEach(function(g){all.push([c,g]); if(G.waterCount(c.id)>=g.at) got.push([c,g]);});});
+    box.innerHTML='<p style="margin:0 0 10px">'+G.t("幫角色澆水，澆到一定次數他會回禮。已收到 {a} / {b}",{a:got.length,b:all.length})+'</p>'+(got.length?'<div class="lost">'+
+      got.map(function(p,i){return '<div class="pg" data-gift="'+i+'"><div class="ic">'+G.itemHTML(p[0],p[1])+'</div>'+G.t("{n} 送的",{n:G.esc(G.L(p[0],"name"))})+'<br><b>'+G.esc(G.L(p[1],"name"))+'</b></div>';}).join("")+'</div>':'<p style="color:#8a5a5e">'+G.t("還沒有收到禮物。去角色頁幫他澆水吧。")+'</p>');
+    box._got=got;
+  }
+  function mail(){
+    var r=G.load("read",{}), L=letters();
+    box.innerHTML='<div class="mail">'+(L.length?L.map(function(c){return '<div class="it'+(r[c.id]?'':' new')+'" data-l="'+c.id+'"><span>'+G.t("{n} 寄來的信",{n:G.esc(G.L(c,"name"))})+'</span><small>'+c.letter.date+'</small></div>';}).join(""):'<p>'+G.t("信箱是空的。")+'</p>')+'</div>';
+  }
+  box.addEventListener("click",function(e){
+    var gf=e.target.closest("[data-gift]"); if(gf){var pr=box._got[+gf.getAttribute("data-gift")]; G.modal('<div style="text-align:center;min-width:240px"><h3>'+G.t("{n} 送的",{n:G.esc(G.L(pr[0],"name"))})+'</h3><div style="width:84px;margin:6px auto 10px">'+G.itemHTML(pr[0],pr[1])+'</div><b style="font-size:18px">'+G.esc(G.L(pr[1],"name"))+'</b><p style="line-height:1.8">'+G.esc(G.L(pr[1],"text"))+'</p></div>'); return;}
+    var tr=e.target.closest("[data-tr]"); if(tr){m.close(); setTimeout(function(){showFound(G.byId(tr.getAttribute("data-tr")),false,true);},260); return;}
+    var p=e.target.closest("[data-id]"); if(p){G.go("character.html?id="+p.getAttribute("data-id"));return;}
+    var l=e.target.closest("[data-l]"); if(l){var c=G.byId(l.getAttribute("data-l")), r=G.load("read",{}); r[c.id]=1; G.save("read",r); markMail();
+      box.innerHTML='<div class="mail"><b>'+G.t("{n} 寄來的信",{n:G.esc(G.L(c,"name"))})+'</b><div class="letter">'+G.esc(G.L(c.letter,"text"))+'</div><button class="pbtn cream" id="bk">'+G.t("← 回信箱")+'</button> <a class="pbtn" href="'+G.link("character.html?id="+c.id)+'">'+G.t("去找他")+'</a></div>';
+      box.querySelector("#bk").addEventListener("click",mail);}
+  });
+  var tabs=m.querySelectorAll(".tabs button");
+  function sw(t){[].forEach.call(tabs,function(b){b.classList.toggle("on",b.getAttribute("data-t")===t);}); (t==="mail"?mail:t==="lost"?lost:t==="gift"?gifts:herb)();}
+  [].forEach.call(tabs,function(b){b.addEventListener("click",function(){sw(b.getAttribute("data-t"));});});
+  sw(tab||(unread()?"mail":"herb"));
+}
+/* ---------- 許願池：一天一次，所有人同一位 ---------- */
+function makeWish(){
+  var pool=LIVE.filter(function(c){return c.wishes&&c.wishes.length;}); if(!pool.length){toast(G.t("池子裡今天很安靜"));return;}
+  var w=document.getElementById("wish"),pl=w.querySelector(".pool"),face=w.querySelector(".face"),card=w.querySelector(".wcard"),rips=w.querySelectorAll(".rip");
+  var again=G.load("wish","")===G.ymd(new Date());
+  var c=G.daily(pool,"wish"), WL=G.L(c,"wishes"), line=WL[G.hash(G.ymd(new Date())+"|line")%WL.length];
+  face.querySelector("img").src=G.img(c,c.pixel); card.querySelector("b").innerHTML=G.esc(G.L(c,"name"))+(c.series?' '+G.badge(c.series):'');
+  card.querySelector("p").textContent=(again?G.t("（今天已經許過願了）")+"\n":"")+line;
+  face.classList.remove("on"); card.classList.remove("on"); [].forEach.call(rips,function(r){r.classList.remove("go");});
+  var old=pl.querySelector(".coin"); if(old) old.remove();
+  w.classList.add("on"); var delay=0;
+  if(!again){var coin=document.createElement("div");coin.className="coin";pl.appendChild(coin);delay=700;}
+  setTimeout(function(){rips[0].classList.add("go");setTimeout(function(){rips[1].classList.add("go");},350);},delay);
+  setTimeout(function(){face.classList.add("on");},delay+600);
+  setTimeout(function(){card.classList.add("on");},delay+1500);
+  G.save("wish",G.ymd(new Date())); G.meet(c.id);
+}
+document.querySelector("#wish .wcard button").addEventListener("click",function(e){e.stopPropagation();document.getElementById("wish").classList.remove("on");});
+document.getElementById("wish").addEventListener("pointerdown",function(e){e.stopPropagation(); if(e.target.id==="wish") e.currentTarget.classList.remove("on");});
+</script>
+</body>
+</html>

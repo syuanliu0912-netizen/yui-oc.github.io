@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系列｜YUI's Garden</title>
+<link rel="stylesheet" href="assets/common.css">
+<style>
+body{background:#f4e9d4}
+.top{position:fixed;left:12px;top:12px;right:100px;z-index:950;display:flex;gap:8px}
+.wrap{max-width:900px;margin:0 auto;padding:76px 16px 60px}
+.head{padding:22px;margin-bottom:22px;display:flex;gap:16px;align-items:center}
+.head .badge{width:64px;height:64px;font-size:28px;flex:none;border-width:3px}
+.head h1{margin:0 0 6px}
+.head p{margin:0;line-height:1.8;white-space:pre-line}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.m{display:block;text-decoration:none;color:var(--ink);padding:10px;transition:transform .2s}
+.m:hover{transform:translateY(-4px)}
+.m img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:3px solid var(--ink)}
+.m b{display:block;margin-top:8px;font-size:16px}
+.m small{color:#8a5a5e}
+.m.pend{opacity:.7;cursor:default}
+.m.pend .seed{aspect-ratio:3/4;border:3px dashed var(--ink);display:flex;align-items:center;justify-content:center;background:#fffaf0}
+.m.pend .seed svg{width:40%}
+</style>
+</head>
+<body>
+<div class="top"><a class="pbtn cream" href="javascript:history.back()" id="bk"></a><a class="pbtn cream" id="pz"></a></div>
+<div class="wrap" id="root"></div>
+<script src="data.js"></script>
+<script src="assets/common.js"></script>
+<script>
+G.init();
+document.getElementById("pz").href=G.link("plaza.html"); document.getElementById("pz").textContent=G.t("廣場"); document.getElementById("bk").textContent=G.t("← 返回");
+var id=G.param("id"), s=SERIES[id], root=document.getElementById("root");
+if(!s){ root.innerHTML='<div class="head panel"><h1>'+G.t("找不到這個系列")+'</h1></div>'; }
+else{
+  document.title=G.L(s,"name")+"｜YUI's Garden";
+  var mem=G.live().filter(function(c){return c.series===id;}), pend=G.pending().filter(function(c){return c.series===id;});
+  root.innerHTML='<div class="head panel">'+G.badge(id)+'<div><h1>'+G.esc(G.L(s,"name"))+'</h1><p>'+G.esc(G.L(s,"desc"))+'</p></div></div><div class="grid">'+
+    mem.map(function(c){return '<a class="m panel" href="'+G.link("character.html?id="+c.id)+'"><img src="'+G.img(c,c.covers[0])+'" alt=""><b>'+G.esc(G.L(c,"name"))+'</b><small>'+(c.birthday?G.t("生日 {d}",{d:G.bday(c)})+"・":"")+G.SEASONS[G.seasonOf(c)].name+'</small></a>';}).join("")+
+    pend.map(function(c){return '<div class="m panel pend"><div class="seed">'+G.seedSVG((c.seed&&c.seed.color)||"#e57ea3")+'</div><b>???</b><small>'+G.t("即將發芽")+'</small></div>';}).join("")+'</div>';
+}
+</script>
+</body>
+</html>
