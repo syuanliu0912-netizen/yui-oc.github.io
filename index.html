@@ -55,6 +55,7 @@ body.night .glow,body.dusk .glow{opacity:1}
 .pv img.wood{display:block;width:100%}
 .pv .seeds{position:absolute;left:21%;top:24%;width:55%;height:40%}
 .pv .seed{position:absolute;top:6%;width:27%;transform:translateX(-50%) rotate(var(--r));transform-origin:50% 0;cursor:pointer;transition:transform .2s;border:0;background:none;padding:0}
+.pv .none{position:absolute;inset:18% 4% 0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.95cqw;line-height:1.5;color:#8a5a5e}
 .pv .seed:hover{transform:translateX(-50%) rotate(0) scale(1.15)}
 .pv .seed svg{display:block;width:100%}
 .flying .nb,.flying .pv,.enter .nb,.enter .pv{opacity:0;pointer-events:none}
@@ -159,12 +160,12 @@ pend.forEach(function(c,k){
   var b=document.createElement("button"); b.className="seed"; b.style.left=(17+k*33)+"%"; b.style.setProperty("--r",(k%2?4:-5)+"deg");
   b.innerHTML=G.seedSVG((c.seed&&c.seed.color)||"#e57ea3"); b.setAttribute("aria-label",G.t("種子包")); b.addEventListener("click",function(){openSeed(c);}); seeds.appendChild(b);
 });
-if(!pend.length) document.getElementById("pv").style.display="none";
+if(!pend.length){ seeds.innerHTML='<div class="none">'+G.t("下一顆種子還在土裡")+'</div>'; }
 
 /* ---------- 手機直式版 ---------- */
 var mob=document.getElementById("mob");
 mob.innerHTML=(news.length?'<h4>'+G.t(recent?"最近住進來":"NEW 新上架")+'</h4>'+news.map(function(c){return cardHTML(c,true);}).join(""):'')+
-  (pend.length?'<h4>'+G.t("即將發芽")+'</h4><div class="seedrow">'+pend.map(function(c,k){return '<button data-seed="'+k+'">'+G.seedSVG((c.seed&&c.seed.color)||"#e57ea3")+'</button>';}).join("")+'</div>':'');
+  (pend.length?'<h4>'+G.t("即將發芽")+'</h4><div class="seedrow">'+pend.map(function(c,k){return '<button data-seed="'+k+'">'+G.seedSVG((c.seed&&c.seed.color)||"#e57ea3")+'</button>';}).join("")+'</div>':'<h4>'+G.t("即將發芽")+'</h4><p style="color:#8a5a5e;margin:0">'+G.t("下一顆種子還在土裡")+'</p>');
 mob.addEventListener("click",function(e){var b=e.target.closest("[data-seed]"); if(b) openSeed(pend[+b.getAttribute("data-seed")]);});
 function layout(){
   var p=innerWidth<innerHeight; body.classList.toggle("portrait",p);
