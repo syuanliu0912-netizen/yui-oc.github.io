@@ -85,7 +85,7 @@ if(!c||c.status!=="live"){
   root.innerHTML='<div class="wrap">'+
    '<div class="car panel"><div class="frame">'+c.covers.map(function(f,i){return '<img src="'+G.img(c,f)+'" alt="'+G.esc(G.L(c,"name"))+'"'+(i?'':' class="on"')+'>';}).join("")+'</div>'+
      (c.covers.length>1?'<button class="ar l pbtn cream">‹</button><button class="ar r pbtn cream">›</button><div class="nav">'+c.covers.map(function(){return '<i></i>';}).join("")+'</div>':'')+'</div>'+
-   '<div class="info panel">'+(G.specialDay(c)?'<div class="sday">'+G.specialDay(c).label+'</div>':'')+'<h1>'+G.esc(G.L(c,"name"))+(c.series?'<a href="'+G.link("series.html?id="+c.series)+'">'+G.badge(c.series)+'</a>':'')+'</h1>'+
+   '<div class="info panel">'+(G.specialDay(c)?'<div class="sday">'+G.specialDay(c).label+'</div>':'')+'<h1>'+G.esc(G.L(c,"name"))+(c.series?'<a href="'+G.link("series.html?id="+c.series)+'">'+G.badge(c.series,c)+'</a>':'')+'</h1>'+
      '<div class="meta">'+[c.birthday?G.t("生日 {d}",{d:G.bday(c)}):"", G.t("{s}居民",{s:G.SEASONS[S].name}), c.series?'<a href="'+G.link("series.html?id="+c.series)+'">'+G.esc(G.L(SERIES[c.series],"name"))+'</a>':G.t("單人角色"), c.launch?G.t("{d} 上架2",{d:c.launch.replace(/-/g,"/")}):""].filter(Boolean).join("・")+'</div>'+
      '<p class="tl">'+G.esc(G.L(c,"tagline"))+'</p><p class="intro">'+G.esc(G.L(c,"intro"))+'</p>'+
      (c.openings&&c.openings.length?'<h2>'+G.t("開場選擇")+'</h2><div class="ops">'+c.openings.map(function(o){return '<div class="op"><b>'+G.esc(G.L(o,"title"))+'</b>'+G.esc(G.L(o,"desc"))+'</div>';}).join("")+'</div>':'')+

@@ -92,7 +92,7 @@ function render(){
   list.slice(page*18,page*18+18).forEach(function(c,i){
     var b=document.createElement("button"), sd=G.specialDay(c), isBd=!!sd; b.className="fl"+(isBd?" bd":""); b.setAttribute("data-id",c.id);
     b.style.left=SLOTS[i][0]+"%"; b.style.top=SLOTS[i][1]+"%";
-    var rib=c.series?'<span class="rib" style="--c:'+SERIES[c.series].color+'"><i></i>'+G.badge(c.series)+'</span>':'';
+    var rib=c.series?'<span class="rib" style="--c:'+SERIES[c.series].color+'"><i></i>'+G.badge(c.series,c)+'</span>':'';
     b.innerHTML=G.flowerSVG(c.flower||"#f3a7c1",sleeping&&!isBd)+rib+'<span class="tag panel">'+(sd?sd.label+"・":"")+G.esc(G.L(c,"name"))+'</span>';
     b.addEventListener("click",function(){open(c);}); scene.appendChild(b);
   });
@@ -111,7 +111,7 @@ addEventListener("resize",layout); layout();
 
 function open(c){
   G.meet(c.id);
-  G.modal('<div class="cc"><img class="av px" src="'+G.img(c,c.pixel)+'" alt="'+G.esc(G.L(c,"name"))+'"><div><h3>'+G.esc(G.L(c,"name"))+' '+(c.series?'<a href="'+G.link("series.html?id="+c.series)+'">'+G.badge(c.series)+'</a>':'')+'</h3>'+
+  G.modal('<div class="cc"><img class="av px" src="'+G.img(c,c.pixel)+'" alt="'+G.esc(G.L(c,"name"))+'"><div><h3>'+G.esc(G.L(c,"name"))+' '+(c.series?'<a href="'+G.link("series.html?id="+c.series)+'">'+G.badge(c.series,c)+'</a>':'')+'</h3>'+
     '<small>'+(c.birthday?G.t("生日 {d}",{d:G.bday(c)})+"・":"")+(c.series?G.esc(G.L(SERIES[c.series],"name")):G.t("單人角色"))+'</small><p>'+G.esc(G.L(c,"tagline"))+'</p><a class="pbtn" href="'+G.link("character.html?id="+c.id)+'">'+G.t("認識他")+'</a></div></div>');
 }
 </script>

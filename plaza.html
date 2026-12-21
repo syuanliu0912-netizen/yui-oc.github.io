@@ -240,7 +240,7 @@ function bouquet(){
   G.meet(c.id);
   var fl=[[20,30,-18],[62,4,0],[104,30,18],[40,58,-8],[86,58,8]].map(function(p){return '<span class="fl" style="left:'+p[0]+'px;top:'+p[1]+'px;transform:rotate('+p[2]+'deg)">'+G.flowerSVG(c.flower||"#f3a7c1")+'</span>';}).join("");
   G.modal('<div class="bq"><h3>'+G.t("今天的花束")+'</h3><div class="wrap">'+fl+'<span class="paper"></span><span class="rb"></span></div>'+
-    '<div><img class="av px" src="'+G.img(c,c.pixel)+'" alt="">'+'<b style="font-size:18px">'+G.esc(c.name)+'</b> '+(c.series?G.badge(c.series):'')+'</div>'+
+    '<div><img class="av px" src="'+G.img(c,c.pixel)+'" alt="">'+'<b style="font-size:18px">'+G.esc(G.L(c,"name"))+'</b> '+(c.series?G.badge(c.series,c):'')+'</div>'+
     '<p>'+G.esc(G.L(c,"bouquet")||G.L(c,"tagline"))+'</p><a class="pbtn" href="'+G.link("character.html?id="+c.id)+'">'+G.t("認識他")+'</a></div>');
 }
 /* ---------- 長椅 ---------- */
@@ -293,7 +293,7 @@ function makeWish(){
   var w=document.getElementById("wish"),pl=w.querySelector(".pool"),face=w.querySelector(".face"),card=w.querySelector(".wcard"),rips=w.querySelectorAll(".rip");
   var again=G.load("wish","")===G.ymd(new Date());
   var c=G.daily(pool,"wish"), WL=G.L(c,"wishes"), line=WL[G.hash(G.ymd(new Date())+"|line")%WL.length];
-  face.querySelector("img").src=G.img(c,c.pixel); card.querySelector("b").innerHTML=G.esc(G.L(c,"name"))+(c.series?' '+G.badge(c.series):'');
+  face.querySelector("img").src=G.img(c,c.pixel); card.querySelector("b").innerHTML=G.esc(G.L(c,"name"))+(c.series?' '+G.badge(c.series,c):'');
   card.querySelector("p").textContent=(again?G.t("（今天已經許過願了）")+"\n":"")+line;
   face.classList.remove("on"); card.classList.remove("on"); [].forEach.call(rips,function(r){r.classList.remove("go");});
   var old=pl.querySelector(".coin"); if(old) old.remove();

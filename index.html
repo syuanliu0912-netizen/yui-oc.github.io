@@ -135,7 +135,7 @@ function fmt(s){var p=s.split("-");return (+p[1])+"/"+(+p[2]);}
 function cardHTML(c,mob){
   var hb=c.links&&c.links.heartbeat;
   return (mob?'<div class="card panel">':'')+'<img class="cv" src="'+G.img(c,c.covers[0])+'" alt="" data-go="'+c.id+'">'+
-   '<div class="tx">'+(mob?'':'<span class="tg">'+G.t(recent?"最近住進來":"NEW 新上架")+'</span>')+'<span class="nm">'+(mob?'<b>':'')+G.esc(G.L(c,"name"))+(mob?'</b>':'')+(c.series?' '+G.badge(c.series):'')+'</span>'+
+   '<div class="tx">'+(mob?'':'<span class="tg">'+G.t(recent?"最近住進來":"NEW 新上架")+'</span>')+'<span class="nm">'+(mob?'<b>':'')+G.esc(G.L(c,"name"))+(mob?'</b>':'')+(c.series?' '+G.badge(c.series,c):'')+'</span>'+
    '<'+(mob?'small':'span')+'>'+G.t("{d} 上架",{d:fmt(c.launch)})+'</'+(mob?'small':'span')+'><span class="tl">'+G.esc(G.L(c,"tagline"))+'</span>'+
    '<span class="bt"><a class="pbtn" href="'+G.link("character.html?id="+c.id)+'">'+G.t("認識他")+'</a>'+'</span></div>'+(mob?'</div>':'');
 }

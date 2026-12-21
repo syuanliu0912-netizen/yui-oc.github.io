@@ -21,9 +21,119 @@ var SITE = {
 var SERIES = {
   // 系列代號: { name: "系列名", name_en: "English name", desc: "系列介紹", desc_en: "", badge: "img/series/代號.png（還沒畫就寫 \"\"）", color: "#e57ea3" },
   "xmas": { name: "聖誕雙響炮", name_en: "Naughty or Nice", desc: "2071 年的諾維克。一個管你，一個寵你。這個聖誕節，你想當好孩子，還是壞孩子？", desc_en: "Novik, 2071. One keeps you in line, one spoils you. This Christmas, will you be good, or bad?", badge: "", color: "#c0392b" },
+  "asset": { name: "資產編號", name_en: "Asset No.", desc: "被編號的人。不同的年代、不同的海，每一個都有一份合約和一個號碼。", desc_en: "People with numbers. Different decades, different seas, each one with a contract and a number.", badge: "img/series/asset.png", color: "#3aa39a" },
 };
 
 var CHARACTERS = [
+  {
+    "id": "eugene",
+    "name": "尤金",
+    "name_en": "Eugene",
+    "status": "live",
+    "launch": "2026-12-15",
+    "birthday": "",
+    "season": "",
+    "series": "asset",
+    "badge": "badge.png",
+    "flower": "#3d7bd9",
+    "tagline": "我是四號，一個月兩袋。",
+    "tagline_en": "I'm Number Four. Two bags a month.",
+    "intro": "2094年，德拉瓦灣泥灘上的血液採集中心。\n你是總部派來的稽核員，或是被他的血救過的人。\n\n他叫尤金，以前在灣上捕螺，八年前簽下一份改造合約，血從此變成了藍的。同批六個人，兩個已經「退役」，沒有回來。\n他會在你經過時醒過來，會把電熱毯讓一半給你，手勾上你的衣角，睡著了也不放。\n他不反抗，也不要求。中心的人叫他四號、叫他藍袋，他自己說：我是四號，一個月兩袋。\n\n合成試劑快要過審了。\n他能不能離開這裡，由你決定。",
+    "intro_en": "2094. A blood collection center on the mudflats of Delaware Bay.\nYou are an auditor sent from headquarters, or someone whose life was once saved by his blood.\n\nHis name is Eugene. He used to dig whelks out on the bay. Eight years ago he signed a modification contract, and his blood has been blue ever since. Of the six in his batch, two have already been \"retired.\" They never came back.\nHe wakes up when you walk past. He gives you half of his electric blanket, hooks a finger into the hem of your shirt, and doesn't let go even in his sleep.\nHe doesn't resist, and he doesn't ask for anything. The staff call him Number Four, or Blue Bag. He says it himself: I'm Number Four. Two bags a month.\n\nThe synthetic reagent is close to approval.\nWhether he ever leaves this place is up to you.",
+    "covers": [
+      "cover1.gif"
+    ],
+    "pixel": "pixel.png",
+    "openings": [
+      {
+        "title": "稽核員｜陌生人",
+        "desc": "你是總部派來的稽核員，要評估這個供體計畫還值不值得養。隔著一整面單向玻璃，你第一次看到藍色的血流進袋子裡。玻璃那頭的人抬起頭，看向你站的地方。",
+        "title_en": "The Auditor | Strangers",
+        "desc_en": "You're the auditor headquarters sent to decide whether this donor program is still worth keeping. Through a wall of one-way glass, you watch blue blood flow into a bag for the first time. The man on the other side looks up, straight at where you're standing."
+      },
+      {
+        "title": "被他的血救過的人｜陌生人",
+        "desc": "幾年前那場手術用的藥，是用 L-4 的血驗過的。你一路查到這裡，用一份派遣合約進了中心。第三天夜班，手電筒照到走廊盡頭，他光著腳站在那裡。他不知道你是誰。",
+        "title_en": "Saved by His Blood | Strangers",
+        "desc_en": "The drugs used in your surgery years ago were tested with L-4's blood. You traced it all the way here and got into the center on a temp contract. On your third night shift, your flashlight reaches the end of the corridor, and he's standing there barefoot. He doesn't know who you are."
+      }
+    ],
+    "links": {
+      "heartbeat": "",
+      "caveduck": "https://caveduck.io/zh-hant/share/characters/3679fe5d-2d24-493f-b3e2-81807b224771"
+    },
+    "bouquet": "花束用電熱毯的舊包裝紙包著，有點皺。卡片上的字寫得很慢、很整齊：謝謝你來。",
+    "bouquet_en": "The bouquet is wrapped in the old packaging from an electric blanket, a little crumpled. The card is written slowly and very neatly: Thank you for coming.",
+    "wishes": [
+      "外面冷。多穿一件。",
+      "今天的電熱毯，可以分你一半。",
+      "慢慢走。我等你。",
+      "睡不著的話，我也醒著。"
+    ],
+    "wishes_en": [
+      "It's cold out. Wear another layer.",
+      "You can have half the electric blanket today.",
+      "Walk slowly. I'll wait.",
+      "If you can't sleep, I'm awake too."
+    ],
+    "whispers": [
+      {
+        "at": 1,
+        "text": "他慢了半拍才看到你手上的水壺。「謝謝。」他說，每個字都說得很完整。",
+        "text_en": "It takes him a beat to notice the watering can in your hand. \"Thank you,\" he says, every word complete."
+      },
+      {
+        "at": 3,
+        "text": "你經過的時候，他醒了。他沒說話，只是把電熱毯往旁邊挪，讓出一半。",
+        "text_en": "He wakes up as you pass. He doesn't say anything. He just shifts the electric blanket over and leaves half of it for you."
+      },
+      {
+        "at": 7,
+        "text": "他的手指勾上你的衣角，勾得很輕。睡著了也沒放開。",
+        "text_en": "His finger hooks into the hem of your shirt, very lightly. Even after he falls asleep, he doesn't let go."
+      },
+      {
+        "at": 14,
+        "text": "「今天不是四號。」他想了很久，才把下一句說出來。「是尤金。」",
+        "text_en": "\"Not Number Four today.\" He thinks for a long time before he says the next part. \"Eugene.\""
+      },
+      {
+        "at": 30,
+        "text": "窗外大潮，他的眼睛在暗處亮了一下。「今天晚上不一樣。」他抓著你的手腕，沒有要放的意思。",
+        "text_en": "Spring tide outside the window. His eyes catch the light in the dark for a moment. \"Tonight is different.\" He holds your wrist and shows no sign of letting go."
+      }
+    ],
+    "gifts": [
+      {
+        "at": 7,
+        "name": "一顆螺殼",
+        "name_en": "A whelk shell",
+        "icon": "shell",
+        "text": "他以前在灣上捕螺的時候撿的，小小一顆，殼被磨得很亮。「只有這個。」",
+        "text_en": "He picked it up back when he dug whelks on the bay. A small one, its shell rubbed to a shine. \"This is all I have.\""
+      },
+      {
+        "at": 30,
+        "name": "他的舊毛衣",
+        "name_en": "His old sweater",
+        "icon": "sweater",
+        "text": "起毛球的灰色舊毛衣，聞起來是羊毛和一點點海水。「你冷。」他說，像在說一件很簡單的事。",
+        "text_en": "A pilled grey old sweater that smells of wool and a little seawater. \"You're cold,\" he says, as if it's the simplest thing in the world."
+      }
+    ],
+    "letter": {
+      "date": "2026-12-15",
+      "text": "你好。\n\n我是 L-4。這裡的人叫我四號。\n葛蘿莉亞說可以寫信。我不太會寫。\n\n今天抽完了。有點冷。電熱毯開三檔。\n\n如果你會來，走廊的燈很亮。\n可以照下面一點。\n\n尤金",
+      "text_en": "Hello.\n\nI'm L-4. People here call me Number Four.\nGloria said I could write a letter. I'm not good at writing.\n\nThey finished drawing today. I'm a little cold. Electric blanket on three.\n\nIf you come, the corridor lights are very bright.\nYou can point them a little lower.\n\nEugene"
+    },
+    "trinket": {
+      "name": "一張血袋標籤",
+      "name_en": "A blood bag label",
+      "icon": "note",
+      "text": "撕下來的條碼標籤，印著 L-4。背面用原子筆寫了一個字：尤金。",
+      "text_en": "A barcode label peeled off a bag, printed with L-4. On the back, in ballpoint pen, one word: Eugene."
+    }
+  },
   {
     "id": "rindou",
     "name": "竜胆",
