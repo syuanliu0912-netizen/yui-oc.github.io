@@ -135,7 +135,10 @@ var G = (function () {
   }
   /* 系列徽章：有圖用圖，沒圖先用色塊 */
   function badge(sid, c) {
-    var s = SERIES[sid]; if (!s) return ""; var sn = L(s, "name");
+    var s = SERIES[sid];
+    /* 沒系列的單人角色也能掛自己的徽章（例：之後的聖誕角色） */
+    if (!s) return (c && c.badge) ? '<img class="badge" src="' + img(c, c.badge) + '" alt="" title="' + esc(L(c, "name")) + '">' : "";
+    var sn = L(s, "name");
     /* 角色有自己的徽章（同系列不同圖案）就用角色的，放在 img/chars/角色代號/ */
     if (c && c.badge) return '<img class="badge" src="' + img(c, c.badge) + '" alt="' + esc(sn) + '" title="' + esc(sn) + '">';
     if (s.badge) return '<img class="badge" src="' + s.badge + '" alt="' + esc(sn) + '" title="' + esc(sn) + '">';
