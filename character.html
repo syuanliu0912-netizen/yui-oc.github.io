@@ -74,7 +74,8 @@ h2::before{content:"";width:10px;height:10px;background:var(--dpink);border:2px 
 G.init();
 var c=G.byId(G.param("id")), root=document.getElementById("root");
 var top_=document.getElementById("top");
-if(!c||c.status!=="live"){
+/* 還沒到上架日的角色，直接打網址也進不來 */
+if(!c||G.live().indexOf(c)<0){
   top_.innerHTML='<a class="pbtn cream" href="'+G.link("plaza.html")+'">'+G.t("← 回廣場")+'</a>';
   root.innerHTML='<div class="nf panel"><h3>'+G.t("找不到這位角色")+'</h3><p>'+G.t("也許他還沒發芽。")+'</p></div>';
 }else{
