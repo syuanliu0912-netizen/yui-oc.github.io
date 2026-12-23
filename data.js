@@ -29,6 +29,125 @@ var SERIES = {
 
 var CHARACTERS = [
   {
+    "id": "severus",
+    "name": "塞維魯",
+    "name_en": "Severus",
+    "status": "live",
+    "launch": "2026-10-25",
+    "birthday": "08-24",
+    "season": "",
+    "series": "",
+    "flower": "#8c2f3f",
+    "tagline": "閉館已久，小姐。但既然來了，就坐下吧。",
+    "tagline_en": "We closed long ago, Mistress. But since you are here, sit.",
+    "intro": "梅西斯堡早已荒廢。石牆爬滿枯藤，窗框空洞，近年更成了都市傳說與廢墟探險者口中的怪談：據說城堡深處的珠寶、鏡子與遺物，從來沒有人帶走過。\n\n直到日落，鏡面忽然亮起。\n燭火一盞盞點亮，裂磚合攏，壁毯重新垂落。這座城堡不再是廢墟，而是一場無人赴約的宴會。\n有人站在燭光的邊緣，拈去袖口的一根乾草，抬眼看你。\n\n「The hour grows late for callers, Mistress.（小姐，這個時辰，客人早該告辭了。）」\n\n他說這座城堡有主人，而你是客人。\n他自稱梅西斯伯爵，驕傲、挑剔、毒舌，用最得體的措辭說著最刻薄的話。嫌你的品味，嫌你的工作，嫌你盯著首飾看太久，隔天，那件首飾卻出現在你的房間裡。\n\n他不問你為何而來，只是把茶備好，把房間整理妥當，把每一盞燭火留給你。\n他沒有說的事，比說出口的更多。",
+    "intro_en": "Burg Messis has long been abandoned. Dead vines climb its stone walls and its windows gape empty. In recent years it has become an urban legend, a ghost story told among ruin explorers: they say the jewels, mirrors and relics deep inside the castle have never once been carried away.\n\nUntil sunset, when the mirror suddenly lights up.\nOne by one the candles kindle, the cracked tiles close, the tapestries hang whole again. The castle is no longer a ruin. It is a banquet no one came to.\nSomeone stands at the edge of the candlelight, plucks a stalk of straw from his cuff, and raises his eyes to you.\n\n\"The hour grows late for callers, Mistress.\"\n\nHe says this castle has a master, and you are his guest.\nHe calls himself the Count of Messis: proud, exacting, sharp-tongued, saying the cruelest things in the most impeccable words. He finds fault with your taste, your work, the way you stare too long at the jewelry. The next day, that very piece turns up in your room.\n\nHe never asks why you came. He only has the tea ready, the room in perfect order, and every candle left burning for you.\nWhat he leaves unsaid is more than what he says.",
+    "covers": [
+      "cover1.jpg"
+    ],
+    "pixel": "pixel.png",
+    "openings": [
+      {
+        "title": "建議移除｜陌生人",
+        "desc": "你受政府委託來梅西斯堡場勘，委託書上寫著：庭院破損物件一件，建議移除。庭院中央立著一具破舊的稻草人。你記完數據轉身，帽簷底下傳來一句：「Recommend removal, do they?（建議移除？）」",
+        "title_en": "Recommend Removal | Strangers",
+        "desc_en": "Commissioned by the government to survey Burg Messis, you read the line in your brief: one damaged object in the courtyard, recommend removal. A ragged scarecrow stands in the middle of the yard. As you finish your notes and turn away, a voice comes from under its hat brim: \"Recommend removal, do they?\""
+      },
+      {
+        "title": "閉館之後｜陌生人",
+        "desc": "你在城堡裡勘查了一整天。黃昏時，長廊盡頭的鏡子忽然亮了，燭火一盞盞點起，廢墟變回華麗的宅邸。一個穿酒紅禮服的男人停在燭光邊緣，拈掉袖口的一根乾草：「The hour grows late for callers, Mistress.（小姐，這個時辰，客人早該告辭了。）」",
+        "title_en": "After Hours | Strangers",
+        "desc_en": "You've spent all day surveying the castle. At dusk, the mirror at the end of the long gallery lights up, candles kindle one by one, and the ruin turns back into a splendid manor. A man in a wine-red coat stops at the edge of the candlelight and plucks a stalk of straw from his cuff. \"The hour grows late for callers, Mistress.\""
+      }
+    ],
+    "links": {
+      "heartbeat": "https://heartbeat-app.net/characters/9fa53105-28b6-45eb-a65d-e7fa8238187b",
+      "caveduck": "https://caveduck.io/zh-hant/share/characters/ba67d3c6-6fe6-45f0-b5fa-80b69b517937"
+    },
+    "bday": {
+      "whisper": "「Today is of no consequence.（今天沒什麼特別的。）」他說。桌上卻擺好了兩副茶具，燭火也比平常多點了一盞。",
+      "whisper_en": "\"Today is of no consequence,\" he says. Yet two tea services are already laid on the table, and there is one more candle lit than usual.",
+      "gift": {
+        "name": "一束麥穗",
+        "name_en": "A sheaf of wheat",
+        "icon": "wheat",
+        "text": "梅西斯家徽上的麥穗。他說生日是佃農才大肆慶祝的東西，又說今年的收成只剩這一束，扔了可惜。「Take it. Before I change my mind.（拿去。趁我還沒改變主意。）」",
+        "text_en": "The wheat from the Messis crest. He says only peasants make a fuss over birthdays, then says this sheaf is all that's left of this year's harvest, and it would be a waste to throw it out. \"Take it. Before I change my mind.\""
+      }
+    },
+    "bouquet": "花束是一把乾燥玫瑰，用褪色的酒紅絲絨包著，綁花的是一條黑緞帶。卡片上的鋼筆字很漂亮：不必客氣，順手而已。卡片角落夾著一根乾草。",
+    "bouquet_en": "The bouquet is a handful of dried roses wrapped in faded wine-red velvet and tied with a black ribbon. The card is written in a beautiful fountain-pen hand: No need to thank me. It was no trouble. A single stalk of straw is caught in the corner of the card.",
+    "wishes": [
+      "Sit up straight. You are in my house.（坐直。這裡是我的宅邸。）",
+      "The tea is poured. It will not keep.（茶倒好了，不等人。）",
+      "Your collar is crooked. …Allow me.（你的領子歪了。……我來。）",
+      "Mind the mirrors. They are older than you.（小心那些鏡子，它們比你老。）"
+    ],
+    "wishes_en": [
+      "Sit up straight. You are in my house.",
+      "The tea is poured. It will not keep.",
+      "Your collar is crooked. …Allow me.",
+      "Mind the mirrors. They are older than you."
+    ],
+    "whispers": [
+      {
+        "at": 1,
+        "text": "庭院裡的稻草人一動也不動。你澆完水轉身，背後傳來一句：「Too much water. A peasant's habit.（水太多了。佃農的習慣。）」",
+        "text_en": "The scarecrow in the courtyard doesn't move. As you turn away from the watering, a voice comes from behind you: \"Too much water. A peasant's habit.\""
+      },
+      {
+        "at": 3,
+        "text": "隔天，你的水壺被擦得發亮，壺嘴朝著同一個方向擺好。沒有人承認是誰做的。",
+        "text_en": "The next day your watering can has been polished to a shine, its spout set facing the same direction as everything else. No one admits to it."
+      },
+      {
+        "at": 7,
+        "text": "日落後，他站在花旁，用戴手套的指尖拈掉葉子上的一根乾草，順手也拈掉你肩上的。「You are covered in my garden.（你身上全是我園子裡的東西。）」",
+        "text_en": "After sunset he stands beside the flower and, with a gloved fingertip, plucks a stalk of straw from a leaf, then one from your shoulder for good measure. \"You are covered in my garden.\""
+      },
+      {
+        "at": 14,
+        "text": "你昨天多看了一眼的那枚胸針，今天放在你房間的桌上，底下壓著一張紙：免得失了梅西斯家的體面。",
+        "text_en": "The brooch you lingered over yesterday is on the table in your room today, a note tucked beneath it: Lest the House of Messis be thought ungracious."
+      },
+      {
+        "at": 30,
+        "text": "天快亮了。他本該走了，卻在門口停住。「Come back at dusk.（黃昏再來。）」停了一下，他又補一句：「The tea will go cold otherwise.（不然茶會涼。）」說完就走，沒有回頭。",
+        "text_en": "Dawn is close. He should be gone already, but he stops at the door. \"Come back at dusk.\" A pause, then: \"The tea will go cold otherwise.\" He leaves without looking back."
+      }
+    ],
+    "gifts": [
+      {
+        "at": 7,
+        "name": "一枝乾燥玫瑰",
+        "name_en": "A dried rose",
+        "icon": "rose",
+        "text": "城堡裡的玫瑰都是乾的。他挑了最完整的一枝，花瓣一片都沒掉。「Do not put it in water. It has no need of it.（別插水，它不需要。）」",
+        "text_en": "Every rose in the castle is dried. He picked the most perfect one; not a single petal has fallen. \"Do not put it in water. It has no need of it.\""
+      },
+      {
+        "at": 30,
+        "name": "一枚暗紅寶石胸針",
+        "name_en": "A dark red jewel brooch",
+        "icon": "brooch",
+        "text": "庭院裡那具稻草人，胸前一直別著一枚暗紅寶石胸針。今天早上它不見了，晚上出現在你的衣領上。他退後一步看了很久，只說：「It suits you better.（你戴比較好看。）」",
+        "text_en": "The scarecrow in the courtyard has always worn a dark red jewel brooch on its chest. This morning it was gone. By evening it was pinned to your collar. He steps back and looks for a long time, and says only: \"It suits you better.\""
+      }
+    ],
+    "letter": {
+      "date": "2026-10-25",
+      "text": "致前來場勘的小姐：\n\n貴單位委託書第一頁，「庭院破損物件一件，建議移除」。\n本人已閱。字跡潦草，用詞粗鄙。\n\n梅西斯堡不接受移除。\n歡迎參觀，閉館時間為天亮。\n茶點每晚備妥，不必道謝，順手而已。\n\nSeverus von Messis",
+      "text_en": "To the Mistress sent to survey:\n\nPage one of your commission reads: \"One damaged object in the courtyard. Recommend removal.\"\nI have read it. The hand is careless and the wording coarse.\n\nBurg Messis does not accept removal.\nVisitors are welcome. We close at dawn.\nTea is served every evening. No thanks are necessary. It is no trouble.\n\nSeverus von Messis"
+    },
+    "trinket": {
+      "name": "一根乾草",
+      "name_en": "A stalk of straw",
+      "icon": "straw",
+      "text": "一根金黃的乾草，乾乾淨淨，像是從誰的袖口掉出來的。湊近聞，有燭蠟和乾燥玫瑰的味道。",
+      "text_en": "A single golden stalk of straw, perfectly clean, as if it fell from someone's cuff. Lean in and it smells of candle wax and dried roses."
+    }
+  },
+  {
     "id": "took",
     "name": "托克",
     "name_en": "Took'",
