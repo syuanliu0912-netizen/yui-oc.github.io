@@ -20,7 +20,7 @@ var SITE = {
 /* 系列：代號: { 名稱、介紹、徽章圖（還沒畫就留 ""，會先用圓形色塊代替）、代表色 } */
 var SERIES = {
   // 系列代號: { name: "系列名", name_en: "English name", desc: "系列介紹", desc_en: "", badge: "img/series/代號.png（還沒畫就寫 \"\"）", color: "#e57ea3" },
-  "xmas": { name: "聖誕雙響炮", name_en: "Naughty or Nice", desc: "2071 年的諾維克。一個管你，一個寵你。這個聖誕節，你想當好孩子，還是壞孩子？", desc_en: "Novik, 2071. One keeps you in line, one spoils you. This Christmas, will you be good, or bad?", badge: "", color: "#c0392b" },
+  "xmas": { name: "聖誕雙響炮", name_en: "Naughty or Nice", desc: "2071 年的諾維克。一個管你，一個寵你。這個聖誕節，你想當好孩子，還是壞孩子？", desc_en: "Novik, 2071. One keeps you in line, one spoils you. This Christmas, will you be good, or bad?", badge: "img/series/xmas.png", color: "#c0392b" },
   "asset": { name: "資產編號", name_en: "Asset No.", desc: "被編號的人。不同的年代、不同的海，每一個都有一份合約和一個號碼。", desc_en: "People with numbers. Different decades, different seas, each one with a contract and a number.", badge: "img/series/asset.png", color: "#3aa39a" },
 };
 
@@ -347,6 +347,7 @@ var CHARACTERS = [
     "birthday": "",
     "season": "winter",
     "series": "xmas",
+    "badge": "badge.png",
     "flower": "#4a4458",
     "tagline": "乖的給獎勵，壞的給處罰。",
     "tagline_en": "Rewards for good. Punishment for bad.",
@@ -461,6 +462,7 @@ var CHARACTERS = [
     "birthday": "",
     "season": "winter",
     "series": "xmas",
+    "badge": "badge.png",
     "flower": "#d9443a",
     "tagline": "你想要什麼？",
     "tagline_en": "What do you want?",
