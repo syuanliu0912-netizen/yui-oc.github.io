@@ -811,6 +811,17 @@ var CHARACTERS = [
         title_en: "His Matchmaker | Acquaintances", desc_en: "You've set him up four times, and all four turned him down. At nine-thirty at night he shows up with a box of egg-yolk pastries to apologize, then spots the international package on your desk, sent to the wrong address." }
     ],
     links: { heartbeat: "https://heartbeat-app.net/characters/b469ed6b-4b74-40af-bba4-5a87f3af9fa4", caveduck: "https://caveduck.io/zh-hant/share/characters/5494d2ba-81f3-43c0-931b-a497f88d30d0?rc=Znn4pUebch" },
+    bday: {
+      "whisper": "「今天我生日。」他說得像在講天氣。「碼頭跨年放煙火，吊車上看最清楚。……上來的話，外套穿著。」",
+      "whisper_en": "\"It's my birthday today.\" He says it like he's talking about the weather. \"The docks do fireworks at midnight. Best view's from up in the crane. …If you come up, wear a jacket.\"",
+      "gift": {
+        "name": "一根生日蠟燭",
+        "name_en": "A birthday candle",
+        "icon": "candle",
+        "text": "他媽媽買的蛋糕，蠟燭插滿了，他一口氣吹完，只留這根沒點。「許願用的。」他把蠟燭塞進你手裡。「我的已經許了。」",
+        "text_en": "His mom bought the cake and filled it with candles. He blew them all out in one breath and kept this one unlit. \"For a wish,\" he says, pressing it into your hand. \"I already made mine.\""
+      }
+    },
     bouquet: "花束用碼頭的綁帶纏了三圈，結打得很死。卡片上只有兩個字：順路。",
     bouquet_en: "The bouquet is wrapped three times in dock lashing strap, knotted tight. The card has two words on it: Passing by.",
     wishes: [

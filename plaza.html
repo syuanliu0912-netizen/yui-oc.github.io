@@ -266,7 +266,10 @@ function greenhouse(tab){
   function gifts(){
     var all=[], got=[];
     LIVE.forEach(function(c){(c.gifts||[]).forEach(function(g){all.push([c,g]); if(G.waterCount(c.id)>=g.at) got.push([c,g]);});});
-    box.innerHTML='<p style="margin:0 0 10px">'+G.t("幫角色澆水，澆到一定次數他會回禮。已收到 {a} / {b}",{a:got.length,b:all.length})+'</p>'+(got.length?'<div class="lost">'+
+    /* 生日／週年回禮：收過哪幾年就有幾件，不算進總數 */
+    var nGot=got.length, B=G.load("bday",{}); LIVE.forEach(function(c){ if(!c.bday||!c.bday.gift) return; Object.keys(B).filter(function(k){return k.indexOf(c.id+"-")===0;}).sort().forEach(function(k){
+      var y=k.slice(c.id.length+1), g=c.bday.gift, gy={icon:g.icon,img:g.img,text:g.text,text_en:g.text_en,name:g.name+"（"+y+"）",name_en:(g.name_en||g.name)+" ("+y+")"}; got.push([c,gy]); });});
+    box.innerHTML='<p style="margin:0 0 10px">'+G.t("幫角色澆水，澆到一定次數他會回禮。已收到 {a} / {b}",{a:nGot,b:all.length})+'</p>'+(got.length?'<div class="lost">'+
       got.map(function(p,i){return '<div class="pg" data-gift="'+i+'"><div class="ic">'+G.itemHTML(p[0],p[1])+'</div>'+G.t("{n} 送的",{n:G.esc(G.L(p[0],"name"))})+'<br><b>'+G.esc(G.L(p[1],"name"))+'</b></div>';}).join("")+'</div>':'<p style="color:#8a5a5e">'+G.t("還沒有收到禮物。去角色頁幫他澆水吧。")+'</p>');
     box._got=got;
   }

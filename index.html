@@ -38,6 +38,7 @@ body.night .glow,body.dusk .glow{opacity:1}
 .nb .panel-in{position:absolute;left:15.39%;top:31.89%;width:69.12%;height:34.94%;display:flex;gap:3%;padding:2.2%}
 .nb .cv{height:100%;aspect-ratio:3/4;border:.25cqw solid var(--ink);object-fit:cover;cursor:pointer;background:#a9d6e6}
 .nb .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:.5cqw;font-size:1.05cqw;line-height:1.35}
+.nb .tg.bd{background:var(--dpink)}
 .nb .tg{align-self:flex-start;background:var(--green);color:#fff;border:.18cqw solid var(--ink);padding:.05cqw .5cqw;font-size:.85cqw}
 .nb .nm{font-size:1.6cqw;font-weight:700}
 .nb .tl{background:var(--warm);padding:.3cqw .5cqw;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
@@ -128,14 +129,16 @@ document.getElementById("arch").setAttribute("aria-label",G.t("走進花園"));
 var news=G.live().filter(function(c){var d=G.parseDate(c.launch);return d&&(G.today()-d)/864e5<SITE.newDays;})
   .sort(function(a,b){return a.launch<b.launch?1:-1;}).slice(0,SITE.newMax);
 /* 14 天內沒有新角色：改放最近住進來的那一位 */
-var recent=false;
-if(!news.length){ news=G.live().filter(function(c){return c.launch;}).sort(function(a,b){return a.launch<b.launch?1:-1;}).slice(0,1); recent=news.length>0; }
+var recent=false, bdays=G.live().filter(function(c){return G.specialDay(c);});
+/* 有人生日（或上架週年）：看板整個換成壽星 */
+if(bdays.length){ news=bdays.slice(0,SITE.newMax); }
+if(!news.length&&!bdays.length){ news=G.live().filter(function(c){return c.launch;}).sort(function(a,b){return a.launch<b.launch?1:-1;}).slice(0,1); recent=news.length>0; }
 var nbIn=document.getElementById("nbIn"), dots=document.getElementById("nbDots"), cur=0, timer;
 function fmt(s){var p=s.split("-");return (+p[1])+"/"+(+p[2]);}
 function cardHTML(c,mob){
   var hb=c.links&&c.links.heartbeat;
   return (mob?'<div class="card panel">':'')+'<img class="cv" src="'+G.img(c,c.covers[0])+'" alt="" data-go="'+c.id+'">'+
-   '<div class="tx">'+(mob?'':'<span class="tg">'+G.t(recent?"最近住進來":"NEW 新上架")+'</span>')+'<span class="nm">'+(mob?'<b>':'')+G.esc(G.L(c,"name"))+(mob?'</b>':'')+((c.series||c.badge)?' '+G.badge(c.series,c):'')+'</span>'+
+   '<div class="tx">'+(mob?'':(G.specialDay(c)?'<span class="tg bd">'+G.specialDay(c).label+'</span>':'<span class="tg">'+G.t(recent?"最近住進來":"NEW 新上架")+'</span>'))+'<span class="nm">'+(mob?'<b>':'')+G.esc(G.L(c,"name"))+(mob?'</b>':'')+((c.series||c.badge)?' '+G.badge(c.series,c):'')+'</span>'+
    '<'+(mob?'small':'span')+'>'+G.t("{d} 上架",{d:fmt(c.launch)})+'</'+(mob?'small':'span')+'><span class="tl">'+G.esc(G.L(c,"tagline"))+'</span>'+
    '<span class="bt"><a class="pbtn" href="'+G.link("character.html?id="+c.id)+'">'+G.t("認識他")+'</a>'+'</span></div>'+(mob?'</div>':'');
 }

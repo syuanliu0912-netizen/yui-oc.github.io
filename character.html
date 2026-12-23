@@ -32,6 +32,7 @@ h2::before{content:"";width:10px;height:10px;background:var(--dpink);border:2px 
 .op{background:#fffaf0;border:2px solid var(--ink);padding:10px 12px}
 .op b{display:block;margin-bottom:2px}
 .links{display:flex;gap:10px;flex-wrap:wrap}
+.bdw{background:#fde3ec;border:2px dashed var(--dpink);padding:8px 10px}
 .water{display:flex;gap:16px;align-items:center;background:#fffaf0;border:2px solid var(--ink);padding:12px}
 .water .pot{width:80px;flex:none;position:relative}
 .water .pot svg{display:block;width:100%;transition:transform .4s}
@@ -105,6 +106,9 @@ if(!c||c.status!=="live"){
 
   /* 澆水：每位角色一天一次（測試時網址加 ?water 可以無限澆） */
   var W=G.load("water",{}), w=W[c.id]||{n:0,last:""}, WH=c.whispers||[], GF=c.gifts||[], ST=G.STAGES, FREE=G.param("water")!==null;
+  /* 生日（沒生日的角色是上架週年）當天澆水：解鎖 c.bday 的悄悄話＋回禮，一年一次，存在 yui_bday */
+  var SD=G.specialDay(c), BD=SD&&c.bday?c.bday:null, BK=c.id+"-"+new Date().getFullYear(), isBd=SD&&SD.type==="bd";
+  function bdGot(){return !!G.load("bday",{})[BK];}
   function draw(){
     var st=G.stageOf(w.n), nx=ST[st+1];
     document.getElementById("fl").innerHTML=G.plantSVG(c.flower||"#f3a7c1",st);
@@ -114,11 +118,15 @@ if(!c||c.status!=="live"){
     document.getElementById("wtx").textContent=nx?((done?G.t("今天已經澆過水了，明天再來。"):(w.n?"":G.t("幫他澆點水吧。")))+(w.n?G.t("（共 {n} 次）",{n:w.n}):"")+G.t("　再澆 {n} 次會{v}",{n:nx.at-w.n,v:nx.v}))
       :(G.t("花已經盛開了。你已經陪他澆了 {n} 天",{n:w.n})+(done?G.t("，明天見。"):G.t("。")));
     document.getElementById("wbtn").setAttribute("aria-disabled",done?"true":"false");
-    document.getElementById("wh").innerHTML=WH.map(function(x){return w.n>=x.at?'<div>'+G.esc(G.L(x,"text"))+'</div>':'<div class="lock">'+G.t("澆水 {n} 次解鎖一句悄悄話",{n:x.at})+'</div>';}).join("");
+    document.getElementById("wh").innerHTML=(BD?(bdGot()?'<div class="bdw">'+G.t(isBd?"🎂 生日悄悄話":"🎉 週年悄悄話")+'<br>'+G.esc(G.L(BD,"whisper"))+'</div>':'<div class="lock bdw">'+G.t(isBd?"🎂 生日悄悄話":"🎉 週年悄悄話")+'：'+G.t("今天幫他澆水，會聽到一句生日的悄悄話")+'</div>'):'')+WH.map(function(x){return w.n>=x.at?'<div>'+G.esc(G.L(x,"text"))+'</div>':'<div class="lock">'+G.t("澆水 {n} 次解鎖一句悄悄話",{n:x.at})+'</div>';}).join("");
     document.getElementById("gf").innerHTML=GF.length?'<div class="gl">'+G.t("回禮")+'</div>'+GF.map(function(g,i){var ok=w.n>=g.at;return '<button class="gi'+(ok?'':' no')+'" data-g="'+i+'" title="'+(ok?G.esc(G.L(g,"name")):G.t("澆 {n} 次",{n:g.at}))+'"><span>'+G.itemHTML(c,g)+'</span><small>'+(ok?G.esc(G.L(g,"name")):G.t("澆 {n} 次",{n:g.at}))+'</small></button>';}).join(""):'';
   }
   function gift(g,isNew){
     G.modal('<div style="text-align:center;min-width:240px"><h3>'+(isNew?G.t("{n} 送了你一樣東西",{n:G.esc(G.L(c,"name"))}):G.t("回禮"))+'</h3><div style="width:84px;margin:6px auto 10px">'+G.itemHTML(c,g)+'</div><b style="font-size:18px">'+G.esc(G.L(g,"name"))+'</b><p style="line-height:1.8">'+G.esc(G.L(g,"text"))+'</p>'+(isNew?'<small style="color:#8a5a5e">'+G.t("收進溫室的「收到的禮物」了")+'</small>':'')+'</div>');
+  }
+  function bdGift(){
+    var g=BD.gift||{};
+    G.modal('<div class="bdm" style="text-align:center;min-width:240px"><h3>'+G.t(isBd?"{n} 的生日回禮":"{n} 的週年回禮",{n:G.esc(G.L(c,"name"))})+'</h3><p style="line-height:1.8">'+G.esc(G.L(BD,"whisper"))+'</p>'+(g.name?'<div style="width:84px;margin:6px auto 10px">'+G.itemHTML(c,g)+'</div><b style="font-size:18px">'+G.esc(G.L(g,"name"))+'</b><p style="line-height:1.8">'+G.esc(G.L(g,"text"))+'</p>':'')+'<small style="color:#8a5a5e">'+G.t(isBd?"生日限定，一年只有一次":"週年限定，一年只有一次")+(g.name?'・'+G.t("收進溫室的「收到的禮物」了"):'')+'</small></div>');
   }
   document.getElementById("gf").addEventListener("click",function(e){var b=e.target.closest("[data-g]");if(!b||b.classList.contains("no"))return;gift(GF[+b.getAttribute("data-g")],false);});
   document.getElementById("wbtn").addEventListener("click",function(){
@@ -129,7 +137,9 @@ if(!c||c.status!=="live"){
     setTimeout(function(){
       draw();
       var pot=document.querySelector(".pot"); if(G.stageOf(w.n)>before){pot.classList.remove("grow");void pot.offsetWidth;pot.classList.add("grow");}
-      var g=GF.filter(function(x){return x.at===w.n;})[0]; if(g) setTimeout(function(){gift(g,true);},600);
+      var g=GF.filter(function(x){return x.at===w.n;})[0];
+      if(BD&&!bdGot()){ var B=G.load("bday",{}); B[BK]=1; G.save("bday",B); draw(); setTimeout(function(){bdGift();},600); }
+      else if(g) setTimeout(function(){gift(g,true);},600);
     },500);
   });
   draw();

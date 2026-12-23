@@ -46,7 +46,7 @@ var G = (function () {
     "今天已經澆過水了，明天再來。": "Already watered today. Come back tomorrow.", "幫他澆點水吧。": "Give it some water.", "（共 {n} 次）": "({n} total)",
     "　再澆 {n} 次會{v}": "  {n} more to {v}", "花已經盛開了。你已經陪他澆了 {n} 天": "It's in full bloom. You've watered it for {n} days",
     "，明天見。": ". See you tomorrow.", "。": ".", "澆水 {n} 次解鎖一句悄悄話": "Water {n}× to unlock a whisper", "回禮": "Gifts", "澆 {n} 次": "Water {n}×",
-    "{n} 送了你一樣東西": "{n} gave you something", "收進溫室的「收到的禮物」了": "Added to Gifts in the greenhouse",
+    "{n} 送了你一樣東西": "{n} gave you something", "🎂 生日悄悄話": "🎂 Birthday whisper", "今天幫他澆水，會聽到一句生日的悄悄話": "Water him today to hear a birthday whisper", "{n} 的生日回禮": "{n}'s birthday gift", "生日限定，一年只有一次": "Birthday only, once a year", "🎉 週年悄悄話": "🎉 Anniversary whisper", "{n} 的週年回禮": "{n}'s anniversary gift", "週年限定，一年只有一次": "Anniversary only, once a year", "{y} 年": "{y}", "收進溫室的「收到的禮物」了": "Added to Gifts in the greenhouse",
     /* 系列頁 */
     "← 返回": "← Back", "找不到這個系列": "Series not found", "？？？": "???"
   };
@@ -191,6 +191,7 @@ var G = (function () {
     pin:{pal:{o:"#5a3236",y:"#f5c842",Y:"#c99a2e",b:"#5b5fc7",B:"#8a8ee0"},rows:["..obbo....",".obBbbo...",".obbbbo...","..obbo....","...oyo....","....oyo...",".....oyo..","......oyo.",".......oYo","........oo"]},
     shell:{pal:{o:"#5a3236",c:"#fdebc8",C:"#e8c9a0",b:"#c98b5a"},rows:["....oo....","...ocCo...","..ocCcbo..",".ocCcCcbo.",".occCccbo.","ocCcCcCcbo","occccccbbo",".obbbbbbo.","..oooooo.."]},
     sweater:{pal:{o:"#5a3236",g:"#9aa0a8",G:"#7b818a",w:"#c9ccd2"},rows:["...oooo...",".oogwwgoo.","oggggggggo","oggGgggGgo","ogoggggogo","ogogGgGogo","ogoggggogo","oo.oggo.oo","...oggo...","...oooo..."]},
+    candle:{pal:{o:"#5a3236",y:"#f5c842",Y:"#f08a3c",p:"#f8cddc",P:"#e57ea3",w:"#fff6e4"},rows:["....oo....","...oyYo...","...oyYo...","....oo....","....oo....","...oppo...","...owPo...","...opPo...","...owPo...","...opPo...","...owPo...","...opPo...","...oooo..."]},
     bean:{pal:{o:"#5a3236",b:"#8a4a2c",B:"#6a3420",l:"#b06a42"},rows:["...oooo...","..oblbbo..",".oblbbbBo.",".olbbBbBo.","obbbBbbBBo","obbBbbbBBo","obbBbbbBBo",".obBbbBBo.",".obBbBBBo.","..oBBBBo..","...oooo..."]},
     jade:{pal:{o:"#5a3236",g:"#5cc98a",G:"#3e9a66",w:"#c9f0d8"},rows:["...oooo...","..owggGo..",".owgggggo.","owggooggGo","ogo....oGo","ogo....oGo","oggooogGGo",".oggggGGo.","..ogGGGo..","...oooo..."]},
     tassel:{pal:{o:"#5a3236",s:"#ece6da",S:"#b8b0a2",r:"#e24b4a",g:"#5cc98a"},rows:["....oo....","...ogo....","...ogo....","..oorroo..",".oSsssSSo.",".oSsssSSo.","..osSsSo..","..osSsSo..","..osSsSo..","..osSsSo..","..oSoSoo..","..o.o.o..."]},
