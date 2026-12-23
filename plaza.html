@@ -246,7 +246,7 @@ function bouquet(){
 /* ---------- 長椅 ---------- */
 function bench(){
   G.modal('<h3>'+G.t("花園的主人")+' '+G.esc(SITE.owner)+'</h3><div class="about"><img class="px" src="img/ui/yui.jpg" alt="'+G.esc(SITE.owner)+'"><div><p>'+G.esc(G.L(SITE,"about"))+'</p><div class="ln">'+
-    SITE.links.map(function(l){return '<a class="pbtn pink" '+(l.url?'href="'+l.url+'" target="_blank" rel="noopener"':'aria-disabled="true"')+'>'+G.esc(G.L(l,"label"))+'</a>';}).join("")+'</div></div></div>');
+    SITE.links.filter(function(l){return l.url;}).map(function(l){return '<a class="pbtn pink" '+(l.url?'href="'+l.url+'" target="_blank" rel="noopener"':'aria-disabled="true"')+'>'+G.esc(G.L(l,"label"))+'</a>';}).join("")+'</div></div></div>');
 }
 /* ---------- 溫室：押花冊＋信箱 ---------- */
 function greenhouse(tab){

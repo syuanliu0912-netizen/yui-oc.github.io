@@ -12,8 +12,10 @@ var SITE = {
   about: "（這裡寫關於 YUI 的介紹，由作者自己寫）",
   about_en: "(About YUI — to be written by the author)",
   links: [                // 長椅上的個人連結
-    { label: "HeartBeat 作者頁", label_en: "HeartBeat profile", url: "" },
-    { label: "Threads", url: "" }
+    { label: "HeartBeat 作者頁", label_en: "HeartBeat profile", url: "https://heartbeat-app.net/creators/%E2%99%A1Yui%E2%99%A1" },
+    { label: "Caveduck 作者頁", label_en: "Caveduck profile", url: "https://caveduck.io/zh-hant/share/user/Yui_Kyou" },
+    { label: "Fuwa", url: "" },     // 網址還沒給：留空就不會顯示
+    { label: "Threads", url: "" }   // 網址還沒給：留空就不會顯示
   ]
 };
 
