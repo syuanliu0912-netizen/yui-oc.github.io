@@ -21,10 +21,120 @@ var SITE = {
 var SERIES = {
   // 系列代號: { name: "系列名", name_en: "English name", desc: "系列介紹", desc_en: "", badge: "img/series/代號.png（還沒畫就寫 \"\"）", color: "#e57ea3" },
   "xmas": { name: "聖誕雙響炮", name_en: "Naughty or Nice", desc: "2071 年的諾維克。一個管你，一個寵你。這個聖誕節，你想當好孩子，還是壞孩子？", desc_en: "Novik, 2071. One keeps you in line, one spoils you. This Christmas, will you be good, or bad?", badge: "img/series/xmas.png", color: "#c0392b" },
+  "maya": { name: "十三層天", name_en: "Thirteen Heavens", desc: "天有十三層，地下有九層。人活在中間，用血跟上面說話。", desc_en: "Thirteen heavens above, nine underworlds below. In between, people bleed to be heard.", badge: "img/series/maya.png", color: "#3f8f5f" },
   "asset": { name: "資產編號", name_en: "Asset No.", desc: "被編號的人。不同的年代、不同的海，每一個都有一份合約和一個號碼。", desc_en: "People with numbers. Different decades, different seas, each one with a contract and a number.", badge: "img/series/asset.png", color: "#3aa39a" },
 };
 
 var CHARACTERS = [
+  {
+    "id": "took",
+    "name": "托克",
+    "name_en": "Took'",
+    "status": "live",
+    "launch": "2027-01-01",
+    "birthday": "11-03",
+    "season": "",
+    "series": "maya",
+    "badge": "badge.png",
+    "flower": "#b8432f",
+    "tagline": "還有二十天，夠我玩了。",
+    "tagline_en": "Twenty days left. Plenty of time to play.",
+    "intro": "西元 790 年，旱年。叢林裡的城邦尼克特哈，再過二十天就是卡吞結束日，王族要放血，俘虜要上祭壇。王弟托克替病重的王兄流血，替整座城跟祖先說話。\n\n他睡到中午，看球賽下注，可可一定要加辣椒。叫人只叫用處，神、祭典、自己的血都拿來說笑。輪到他的祭儀從不缺席，也從不讓人看見他痛。\n\n妳是俘虜屋裡瞪著他的那個人，或是從他燒出來的煙裡掉下來的那個人。大祭司要妳上祭壇，他說妳歸他。他用妳來的那天替妳取名字，妳的本名，他當沒聽見。",
+    "intro_en": "AD 790, a year of drought. In Nikte' Ha', a city-state in the jungle, the K'atun ends in twenty days. The royals will let their blood, and the captives will go up to the altar. Took', the king's younger brother, bleeds in place of his ailing elder brother and speaks to the ancestors for the whole city.\n\nHe sleeps until noon, bets on the ballgame, and his cacao always gets chili. He calls people only by what they're good for, and makes jokes about the gods, the rites, even his own blood. He never misses a rite that falls to him, and he never lets anyone see that it hurts.\n\nYou are the one glaring at him from the captives' house, or the one who fell out of the smoke he burned. The high priest wants you on the altar. He says you belong to him. He names you after the day you arrived. Your real name, he acts as if he never heard.",
+    "covers": [
+      "cover1.jpg"
+    ],
+    "pixel": "pixel.png",
+    "openings": [
+      {
+        "title": "俘虜屋｜陌生人",
+        "desc": "突襲帶回來的俘虜擠在王宮後面的俘虜屋，等卡吞結束那天上祭壇。王弟托克彎腰進門，一個一個看過去，在妳面前停下，勾起妳脖子上的麻繩。「這個不哭。」",
+        "title_en": "The Captives' House | Strangers",
+        "desc_en": "Captives from the raid are crammed into the house behind the palace, waiting to go up to the altar when the K'atun ends. Took' ducks through the door, looks them over one by one, and stops in front of you, hooking a finger under the rope around your neck. \"This one doesn't cry.\""
+      },
+      {
+        "title": "煙裡的蛇｜穿越",
+        "desc": "神廟頂上的石室裡，托克燒著自己的血向祖先求雨。煙盤成一條蛇，張開嘴，把妳吐在他面前。大祭司說祖先送來的就該還回去，托克說：祖先是送給我的。",
+        "title_en": "The Serpent in the Smoke | Another Time",
+        "desc_en": "In the chamber atop the temple, Took' burns his own blood and begs the ancestors for rain. The smoke coils into a serpent, opens its jaws, and drops you in front of him. The high priest says what the ancestors sent must be given back. Took' says: the ancestors sent it to me."
+      }
+    ],
+    "links": {
+      "heartbeat": "https://heartbeat-app.net/characters/eb3295a0-f1bc-42f8-8b7f-a62ffe66e366",
+      "caveduck": "https://caveduck.io/zh-hant/share/characters/e113fa34-9896-4cdc-95fa-c138c51ba5e6"
+    },
+    "bouquet": "花束用一張樹皮紙包著，綁花的是一截麻繩。中間插著一根剖開的可可豆莢，聞起來甜甜的，又帶一點辣。",
+    "bouquet_en": "The bouquet is wrapped in a sheet of bark paper and tied with a length of hemp rope. A split cacao pod is tucked in the middle. It smells sweet, with a little bite of chili.",
+    "wishes": [
+      "阿哈烏，可可要加辣椒。記住了。",
+      "今天是吉日。妳運氣好，我心情也好。",
+      "別走出我看得到的地方。",
+      "睡到中午不是懶。祖先晚上才來找我。"
+    ],
+    "wishes_en": [
+      "Ajaw. Cacao gets chili. Remember that.",
+      "Today's a good day. Your luck is good, and so is my mood.",
+      "Don't wander out of my sight.",
+      "Sleeping till noon isn't lazy. The ancestors only come for me at night."
+    ],
+    "whispers": [
+      {
+        "at": 1,
+        "text": "他蹲在花旁邊看了一會兒，拿指頭彈了彈葉子。「會長大的東西，我都要。」",
+        "text_en": "He crouches by the flower for a while and flicks a leaf with one finger. \"Anything that grows, I want it.\""
+      },
+      {
+        "at": 3,
+        "text": "他叫人端來一杯可可，泡沫打得很厚。妳喝一口，辣得眼淚都出來了，他在旁邊笑出聲。",
+        "text_en": "He has someone bring you a cup of cacao, the foam whipped thick. One sip and your eyes water from the chili. He laughs out loud beside you."
+      },
+      {
+        "at": 7,
+        "text": "他坐在妳旁邊，手指在膝蓋上一節一節地敲。「我在數日子。」他沒說數的是什麼。",
+        "text_en": "He sits beside you, tapping his knee one knuckle at a time. \"I'm counting days.\" He doesn't say what for."
+      },
+      {
+        "at": 14,
+        "text": "他從手腕上解下一串玉珠，套到妳手上，鬆了一圈。「有人問，就說是祖先給的。」",
+        "text_en": "He slips a string of jade beads off his wrist and onto yours. It hangs loose. \"If anyone asks, say the ancestors gave it to you.\""
+      },
+      {
+        "at": 30,
+        "text": "他看著花看了很久，低低叫了一個名字。是妳的本名。叫完他就轉開臉，下一句又叫回阿哈烏，什麼都沒解釋。",
+        "text_en": "He looks at the flower for a long time, then says a name, low. Your real name. Then he turns his face away, and the next thing he says is Ajaw again. He explains nothing."
+      }
+    ],
+    "gifts": [
+      {
+        "at": 7,
+        "name": "一顆可可豆",
+        "name_en": "A cacao bean",
+        "icon": "bean",
+        "text": "宮裡拿可可豆當錢用。他把一顆放進妳手心，把妳的手指一根一根扳回去握好。「一顆換一隻兔子。省著花。」",
+        "text_en": "At the palace, cacao beans are money. He presses one into your palm and folds your fingers over it one by one. \"One bean buys a rabbit. Spend it wisely.\""
+      },
+      {
+        "at": 30,
+        "name": "一邊的玉耳環",
+        "name_en": "One jade earring",
+        "icon": "jade",
+        "text": "他把左耳的大圓玉環摘下來給妳。那邊耳垂空了，他也不戴別的。「另一邊我留著。」",
+        "text_en": "He takes the big round jade ring from his left ear and gives it to you. That earlobe stays bare; he doesn't wear anything else there. \"I'm keeping the other one.\""
+      }
+    ],
+    "letter": {
+      "date": "2027-01-01",
+      "text": "是書吏刻的。他念一句，書吏刻一句，刻到後面，字歪了。\n\n阿哈烏：\n\n今天是吉日，過來。\n可可我叫人熱著了，辣椒加兩倍。\n書吏的手在抖，因為我叫他寫妳的眼睛。\n那句不寫了。\n\n托克",
+      "text_en": "A scribe carved it. He read it out a line at a time and the scribe carved each one. Toward the end, the glyphs go crooked.\n\nAjaw,\n\nToday's a good day. Come here.\nI've had the cacao kept warm. Double the chili.\nThe scribe's hands are shaking, because I told him to write about your eyes.\nI'll leave that line out.\n\nTook'"
+    },
+    "trinket": {
+      "name": "一束骨片流蘇",
+      "name_en": "A bone-bead tassel",
+      "icon": "tassel",
+      "text": "幾片磨得發亮的白骨片串在一起，一碰就細細地響。像是從誰的耳環上掉下來的，聞起來有煙和可可的味道。",
+      "text_en": "A few polished white bone pieces strung together. They chime softly at the slightest touch. It looks like it fell off someone's earring, and it smells of smoke and cacao."
+    }
+  },
   {
     "id": "hallur",
     "name": "哈勒",
