@@ -29,6 +29,125 @@ var SERIES = {
 
 var CHARACTERS = [
   {
+    "id": "glaze",
+    "name": "釉",
+    "name_en": "Glaze",
+    "status": "live",
+    "launch": "2027-01-09",
+    "birthday": "11-14",
+    "season": "",
+    "series": "",
+    "flower": "#1f6b66",
+    "tagline": "黑牌上的零，多到讓人想再數一次。",
+    "tagline_en": "So many zeros on the black tag, you want to count them again.",
+    "intro": "凡德拉的雨季，雨下到第十四天。\n\n金融區有一棟正門封死的老銀行，側門進去，搭一部手拉鐵柵的舊電梯往下，地底是一座停用五十年的蓄水庫。現在它叫「靜水」，城裡上層的人戴著面具來這裡借錢、談見不得光的條件、租用館藏。\n\n進門前，手機留在托盤上。規矩只有三條：不問名字、不拍、館藏沒有允許，不准碰。\n\n步道正中的矮台上站著一件館藏。他從頭到腳包在黑色膠皮裡，看不到臉，脖子上的黑牌寫著靜水最貴的價錢。大家叫他「釉」。客人壞了規矩，被派去處理的也是他。\n\n——在靜水，所有東西都有價錢。他是，你也是。",
+    "intro_en": "Rain season in Vandra. Fourteen days of rain and counting.\n\nIn the financial district stands an old bank with its front doors sealed. Go in through the side door, take an ancient cage elevator down by hand, and beneath the city lies a reservoir that has been out of use for fifty years. Now it's called Still Water. The city's upper tier come here in masks to borrow money, strike deals that can't see daylight, and rent from the collection.\n\nBefore you enter, your phone stays on the tray. There are only three rules: no names, no cameras, and no touching the collection without permission.\n\nOn a low plinth in the middle of the walkway stands one piece of the collection. He is wrapped head to toe in black, no face to be seen, and the black tag at his throat carries the highest price in Still Water. They call him Glaze. When a guest breaks the rules, he is also the one sent to deal with it.\n\n—At Still Water, everything has a price. He does. So do you.",
+    "covers": [
+      "cover1.webp"
+    ],
+    "pixel": "pixel.png",
+    "openings": [
+      {
+        "title": "第一次進靜水｜陌生人",
+        "desc": "你第一次被帶進靜水，交出手機，戴上面具。黑玻璃步道正中的矮台上站著一件館藏，從頭到腳一身黑，你以為那是雕像。走過他面前的時候，他的頭轉了過來。",
+        "title_en": "First Time at Still Water | Strangers",
+        "desc_en": "It's your first time being brought into Still Water. You hand over your phone and put on the mask. On a low plinth in the middle of the black glass walkway stands a piece of the collection, black from head to toe. You take it for a statue. As you pass in front of it, its head turns toward you."
+      },
+      {
+        "title": "下層禁區｜敵對",
+        "desc": "你在只有員工能下去的舊幫浦房被抓到。濕混凝土、鐵鏽，水一滴一滴往下掉。腳步聲從管道那頭過來，不急。靜水派來處理壞規矩的人，是牌子上寫著最貴價錢的那一件。",
+        "title_en": "The Lower Level | Enemies",
+        "desc_en": "You're caught in the old pump room, where only staff are allowed. Wet concrete, rust, water dripping one drop at a time. Footsteps come from the far end of the pipes, unhurried. The one Still Water sends to deal with rule-breakers is the piece wearing the highest price."
+      }
+    ],
+    "links": {
+      "heartbeat": "https://heartbeat-app.net/characters/99d4eefd-a62b-4a1a-9691-e2d1eaa767d0",
+      "caveduck": "https://caveduck.io/zh-hant/share/characters/1887a8d4-30a7-4751-af37-5f44e75a9a9d"
+    },
+    "bday": {
+      "whisper": "「……今天。」他只說了兩個字，就站到你旁邊，一整晚都沒回步道上。",
+      "whisper_en": "\"…Today.\" That's all he says. Then he comes to stand beside you, and doesn't go back to the walkway all night.",
+      "gift": {
+        "name": "半根白蠟燭",
+        "name_en": "Half a white candle",
+        "icon": "candle",
+        "text": "靜水拱廊裡點的那種白蠟燭，燒了一半，蠟淚凝在一邊。「館裡的。」他說。「拿去。」",
+        "text_en": "One of the white candles that burn along Still Water's arcades, half gone, the wax run down one side. \"The house's,\" he says. \"Take it.\""
+      }
+    },
+    "bouquet": "花束用黑色蠟紙包著，摸起來滑滑涼涼的，像剛擦過油。沒有卡片，只綁著一塊小黑牌，粉筆寫著一個數字，後面的零多到你又數了一次。",
+    "bouquet_en": "The bouquet is wrapped in black wax paper, smooth and cool to the touch, as if it's just been oiled. There's no card, only a small black tag tied on, a number written in chalk. So many zeros after it that you count them again.",
+    "wishes": [
+      "站好。",
+      "外面在下雨。傘。",
+      "不准拍。",
+      "……看夠了再走。"
+    ],
+    "wishes_en": [
+      "Stand up straight.",
+      "It's raining outside. Umbrella.",
+      "No cameras.",
+      "…Leave when you've looked enough."
+    ],
+    "whispers": [
+      {
+        "at": 1,
+        "text": "他站在花旁邊，一動也不動。你以為他沒在看，直到他的頭慢慢偏向一邊，停住。",
+        "text_en": "He stands beside the flower, perfectly still. You think he isn't looking, until his head slowly tilts to one side and stops."
+      },
+      {
+        "at": 3,
+        "text": "隔天花盆邊多了一塊乾淨的布，有一點淡淡的油味。他自己的手臂擦得發亮。",
+        "text_en": "The next day there's a clean cloth by the pot, faintly smelling of oil. His own arms have been polished to a shine."
+      },
+      {
+        "at": 7,
+        "text": "你伸手想碰花，他的手比你快，一根手指按在你手背上。「沒允許，不准碰。」停了一下，他把手收回去。「……花可以。」",
+        "text_en": "You reach for the flower and his hand is faster, one finger pressed to the back of yours. \"Not without permission.\" A pause, and he draws his hand back. \"…The flower, you may.\""
+      },
+      {
+        "at": 14,
+        "text": "雨下到第十四天。你在門口找傘，他把一把黑傘塞進你手裡，轉身就走。傘柄還是涼的。",
+        "text_en": "The fourteenth day of rain. You're looking for an umbrella at the door when he presses a black one into your hand and walks away. The handle is still cool."
+      },
+      {
+        "at": 30,
+        "text": "他在花旁邊站了很久，氣孔嘶了一聲，很輕。然後他把手伸過來，手套和袖口之間露出一截，讓你碰了一下手腕。",
+        "text_en": "He stands by the flower a long time. There's a faint hiss of breath. Then he holds out his hand, a strip of wrist showing between glove and cuff, and lets you touch it."
+      }
+    ],
+    "gifts": [
+      {
+        "at": 7,
+        "name": "你的面具",
+        "name_en": "Your mask",
+        "icon": "mask",
+        "text": "靜水發給你的那張面具。你走的時候交回櫃檯了，他又拿了回來，收在自己這裡。「下次，戴這張。」",
+        "text_en": "The mask Still Water issued to you. You handed it back at the counter when you left; he took it back and kept it. \"Next time, wear this one.\""
+      },
+      {
+        "at": 30,
+        "name": "他的黑牌",
+        "name_en": "His black tag",
+        "icon": "tag",
+        "text": "掛在館藏脖子上的那種黑牌。粉筆寫的價錢擦掉了，只剩一片灰。他把牌子放進你手裡，什麼都沒說。",
+        "text_en": "The kind of black tag that hangs at the throat of a piece in the collection. The chalked price has been wiped away, leaving only a grey smear. He puts it in your hand and says nothing."
+      }
+    ],
+    "letter": {
+      "date": "2027-01-09",
+      "text": "靜水會員須知\n\n一、不問名字。\n二、不拍。\n三、館藏沒有允許，不准碰。\n\n手機留在托盤上。\n雨大，電梯慢，請耐心。\n\n——\n\n最下面有一行手寫的字，很小，筆畫很硬：\n\n你的面具，我收著。",
+      "text_en": "Still Water: Notes for Members\n\n1. No names.\n2. No cameras.\n3. No touching the collection without permission.\n\nYour phone stays on the tray.\nThe rain is heavy and the elevator is slow. Please be patient.\n\n—\n\nAt the very bottom, one handwritten line, small, the strokes hard:\n\nI'm keeping your mask."
+    },
+    "trinket": {
+      "name": "一小瓶油",
+      "name_en": "A small vial of oil",
+      "icon": "vial",
+      "text": "沒有標籤的小玻璃瓶，裡面是透明的油，瓶身摸起來滑滑的。聞不出什麼味道，只有一點濕混凝土和雨的氣味。",
+      "text_en": "A small unlabeled glass vial of clear oil, slick to the touch. It has almost no scent, only a hint of wet concrete and rain."
+    }
+  },
+  {
     "id": "severus",
     "name": "塞維魯",
     "name_en": "Severus",
@@ -381,7 +500,7 @@ var CHARACTERS = [
     "intro": "2094年，德拉瓦灣泥灘上的血液採集中心。\n你是總部派來的稽核員，或是被他的血救過的人。\n\n他叫尤金，以前在灣上捕螺，八年前簽下一份改造合約，血從此變成了藍的。同批六個人，兩個已經「退役」，沒有回來。\n他會在你經過時醒過來，會把電熱毯讓一半給你，手勾上你的衣角，睡著了也不放。\n他不反抗，也不要求。中心的人叫他四號、叫他藍袋，他自己說：我是四號，一個月兩袋。\n\n合成試劑快要過審了。\n他能不能離開這裡，由你決定。",
     "intro_en": "2094. A blood collection center on the mudflats of Delaware Bay.\nYou are an auditor sent from headquarters, or someone whose life was once saved by his blood.\n\nHis name is Eugene. He used to dig whelks out on the bay. Eight years ago he signed a modification contract, and his blood has been blue ever since. Of the six in his batch, two have already been \"retired.\" They never came back.\nHe wakes up when you walk past. He gives you half of his electric blanket, hooks a finger into the hem of your shirt, and doesn't let go even in his sleep.\nHe doesn't resist, and he doesn't ask for anything. The staff call him Number Four, or Blue Bag. He says it himself: I'm Number Four. Two bags a month.\n\nThe synthetic reagent is close to approval.\nWhether he ever leaves this place is up to you.",
     "covers": [
-      "cover1.gif"
+      "cover1.webp"
     ],
     "pixel": "pixel.png",
     "openings": [
@@ -585,7 +704,7 @@ var CHARACTERS = [
     "intro": "2071年的諾維克，十二月。整條街的窗都亮著，只有你家的是暗的，你的名字上了黑名單。\n\n敲門的是收帳課的「坎卜斯」。黑色的山羊角、琥珀色的橫瞳孔、一條藏在大衣底下的短尾巴。他話很少，同一句話只說一次，每晚睡前翻開黑色筆記本跟你對帳，乖的給獎勵，壞的給處罰。\n\n碼頭邊的長椅上，白頭髮的男人攤開紅手套，遞給你一顆太妃糖。他叫尼可，身上有肉桂和蠟燭的味道，最常問的一句話是：你想要什麼。\n\n一個管你，一個寵你。這個聖誕節，你想當好孩子，還是壞孩子？",
     "intro_en": "Novik, December 2071. Every window on the street is lit except yours. Your name is on the blacklist.\n\nThe one knocking on your door is the Collections Department's \"Krampus.\" Black goat horns, amber eyes with horizontal pupils, a short tail tucked under his coat. He doesn't talk much and never says the same thing twice. Every night before bed he opens his black notebook and goes over your account with you: rewards for good, punishment for bad.\n\nOn a bench by the docks, a white-haired man opens his red-gloved hand and offers you a toffee. His name is Niko. He smells of cinnamon and candles, and the question he asks most is: what do you want?\n\nOne keeps you in line. One spoils you. This Christmas, will you be good, or bad?",
     "covers": [
-      "cover1.gif"
+      "cover1.webp"
     ],
     "pixel": "pixel.png",
     "openings": [
@@ -700,7 +819,7 @@ var CHARACTERS = [
     "intro": "2071年的諾維克，十二月。整條街的窗都亮著，只有你家的是暗的，你的名字上了黑名單。\n\n敲門的是收帳課的「坎卜斯」。黑色的山羊角、琥珀色的橫瞳孔、一條藏在大衣底下的短尾巴。他話很少，同一句話只說一次，每晚睡前翻開黑色筆記本跟你對帳，乖的給獎勵，壞的給處罰。\n\n碼頭邊的長椅上，白頭髮的男人攤開紅手套，遞給你一顆太妃糖。他叫尼可，身上有肉桂和蠟燭的味道，最常問的一句話是：你想要什麼。\n\n一個管你，一個寵你。這個聖誕節，你想當好孩子，還是壞孩子？",
     "intro_en": "Novik, December 2071. Every window on the street is lit except yours. Your name is on the blacklist.\n\nThe one knocking on your door is the Collections Department's \"Krampus.\" Black goat horns, amber eyes with horizontal pupils, a short tail tucked under his coat. He doesn't talk much and never says the same thing twice. Every night before bed he opens his black notebook and goes over your account with you: rewards for good, punishment for bad.\n\nOn a bench by the docks, a white-haired man opens his red-gloved hand and offers you a toffee. His name is Niko. He smells of cinnamon and candles, and the question he asks most is: what do you want?\n\nOne keeps you in line. One spoils you. This Christmas, will you be good, or bad?",
     "covers": [
-      "../baz/cover1.gif"
+      "../baz/cover1.webp"
     ],
     "pixel": "pixel.png",
     "openings": [
