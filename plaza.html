@@ -40,7 +40,7 @@ html,body{height:100%;overflow:hidden;background:#97c459}
 .mix .opts{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .mix .opt{display:flex;align-items:center;gap:10px;text-align:left;background:var(--cream,#fff6e4);border:3px solid var(--ink,#5a3236);box-shadow:3px 3px 0 var(--ink,#5a3236);padding:8px 12px;font:inherit;font-size:15px;cursor:pointer}
 .mix .opt:hover{background:#fde3ec;transform:translate(-1px,-1px)}
-.mix .opt span{font-size:20px;width:26px;text-align:center}
+.mix .opt span{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:20px;width:26px;text-align:center}
 .mix .pot{position:relative;width:110px;height:120px;margin:8px auto}
 .mix .pot.big{width:130px;height:140px}
 .mix .pot .pl{position:absolute;left:15%;right:15%;bottom:34px;top:0;display:flex;align-items:flex-end;justify-content:center}
@@ -263,9 +263,9 @@ function bouquet(){
 }
 /* ---------- 調配花種：選四樣，配出最適合的角色（只配已上架、有寫 match 的） ---------- */
 var MIXQ=[
-  {k:"soil",q:"選一種土",o:[["city","霓虹和雨的城市","🌧"],["sea","深海的鹽","🌊"],["candle","古老的燭火","🕯"],["jungle","叢林的煙","🌿"]]},
+  {k:"soil",q:"選一種土",o:[["city","霓虹和雨的城市","🌧️"],["sea","深海的鹽","🌊"],["candle","古老的燭火","🕯️"],["jungle","叢林的煙","🌿"]]},
   {k:"water",q:"澆水的方式",o:[["slow","一滴一滴，慢慢來","💧"],["fast","一口氣澆透","🚿"]]},
-  {k:"light",q:"要什麼樣的光",o:[["tsun","嘴硬心軟","🌤"],["gentle","溫柔，會照顧人","☀"],["danger","危險，看不透","🌒"],["cold","冷冷的，只看著你","❄"]]},
+  {k:"light",q:"要什麼樣的光",o:[["tsun","嘴硬心軟","🌦️"],["gentle","溫柔，會照顧人","🌞"],["danger","危險，看不透","🌒"],["cold","冷冷的，只看著你","🧊"]]},
   {k:"start",q:"最後，加一把肥料",o:[["stranger","素不相識","🌰"],["acq","早就認識","🍂"],["enemy","互不相讓","🌶"]]}
 ];
 function mixLast(){ var r=G.load("mix",null); var c=r&&LIVE.filter(function(x){return x.id===r.id;})[0]; return c?'<p style="font-size:12px;color:#8a5a5e;margin-top:10px">'+G.t("上次調出來的：")+G.esc(G.L(c,"name"))+'</p>':''; }
