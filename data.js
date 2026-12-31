@@ -29,7 +29,7 @@ var SERIES = {
 
 var CHARACTERS = [
   {
-    "id": "glaze",
+    "match": {"soil": "city", "water": "slow", "light": "cold", "start": ["stranger", "enemy"]}, "id": "glaze",
     "name": "釉",
     "name_en": "Glaze",
     "status": "live",
@@ -148,7 +148,7 @@ var CHARACTERS = [
     }
   },
   {
-    "id": "severus",
+    "match": {"soil": "candle", "water": "slow", "light": "tsun", "start": ["stranger"]}, "id": "severus",
     "name": "塞維魯",
     "name_en": "Severus",
     "status": "live",
@@ -267,7 +267,7 @@ var CHARACTERS = [
     }
   },
   {
-    "id": "took",
+    "match": {"soil": "jungle", "water": "fast", "light": "danger", "start": ["stranger"]}, "id": "took",
     "name": "托克",
     "name_en": "Took'",
     "status": "live",
@@ -376,7 +376,7 @@ var CHARACTERS = [
     }
   },
   {
-    "id": "hallur",
+    "match": {"soil": "sea", "water": "fast", "light": "gentle", "start": ["stranger", "acq"]}, "id": "hallur",
     "name": "哈勒",
     "name_en": "Hallur",
     "status": "live",
@@ -485,7 +485,7 @@ var CHARACTERS = [
     }
   },
   {
-    "id": "eugene",
+    "match": {"soil": "sea", "water": "slow", "light": "cold", "start": ["stranger"]}, "id": "eugene",
     "name": "尤金",
     "name_en": "Eugene",
     "status": "live",
@@ -594,7 +594,7 @@ var CHARACTERS = [
     }
   },
   {
-    "id": "rindou",
+    "match": {"soil": "candle", "water": "fast", "light": "danger", "start": ["stranger"]}, "id": "rindou",
     "name": "竜胆",
     "name_en": "Rindou",
     "status": "live",
@@ -689,7 +689,7 @@ var CHARACTERS = [
     }
   },
   {
-    "id": "baz",
+    "match": {"soil": "city", "water": "slow", "light": "tsun", "start": ["stranger", "enemy"]}, "id": "baz",
     "name": "巴茲",
     "name_en": "Baz",
     "status": "live",
@@ -804,7 +804,7 @@ var CHARACTERS = [
     }
   },
   {
-    "id": "nikolaus",
+    "match": {"soil": "city", "water": "fast", "light": "gentle", "start": ["stranger"]}, "id": "nikolaus",
     "name": "尼科勞斯",
     "name_en": "Nikolaus",
     "status": "live",
@@ -919,7 +919,7 @@ var CHARACTERS = [
     }
   },
   {
-    "id": "wonsik",
+    "match": {"soil": "city", "water": "slow", "light": "cold", "start": ["stranger", "acq"]}, "id": "wonsik",
     "name": "卞元植",
     "name_en": "Byeon Won-sik",
     "status": "live",
@@ -1027,7 +1027,7 @@ var CHARACTERS = [
     }
   },
   {
-    id: "tujun",
+    match: {"soil": "city", "water": "slow", "light": "gentle", "start": ["stranger", "acq"]}, id: "tujun",
     name: "屠鈞",
     name_en: "Tu Jun",   // 英文版欄位：每個文字欄位都可以加 _en，沒寫就顯示中文
     status: "live",

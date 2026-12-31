@@ -35,12 +35,25 @@ html,body{height:100%;overflow:hidden;background:#97c459}
 .hud{position:fixed;left:12px;bottom:12px;padding:8px 12px;font-size:13px;line-height:1.6;z-index:950;transition:opacity 1s}
 .hud.gone{opacity:0;pointer-events:none}
 /* 花束 */
+.mix{text-align:center;min-width:270px;max-width:360px}
+.mix small{color:#8a5a5e}
+.mix .opts{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.mix .opt{display:flex;align-items:center;gap:10px;text-align:left;background:var(--cream,#fff6e4);border:3px solid var(--ink,#5a3236);box-shadow:3px 3px 0 var(--ink,#5a3236);padding:8px 12px;font:inherit;font-size:15px;cursor:pointer}
+.mix .opt:hover{background:#fde3ec;transform:translate(-1px,-1px)}
+.mix .opt span{font-size:20px;width:26px;text-align:center}
+.mix .pot{position:relative;width:110px;height:120px;margin:8px auto}
+.mix .pot.big{width:130px;height:140px}
+.mix .pot .pl{position:absolute;left:15%;right:15%;bottom:34px;top:0;display:flex;align-items:flex-end;justify-content:center}
+.mix .pot .pl svg,.mix .pot .pl .duo{width:100%;height:auto;image-rendering:pixelated}
+.mix .pot .soil{position:absolute;left:18%;right:18%;bottom:0;height:38px;background:#c98b5a;border:3px solid var(--ink,#5a3236);clip-path:polygon(0 0,100% 0,88% 100%,12% 100%)}
+.mix .also{font-size:13px;margin-top:12px}
+.mix .also img{width:26px;border:2px solid var(--ink,#5a3236);vertical-align:middle;margin:0 4px}
 .bq{text-align:center;min-width:260px}
 .bq .wrap{position:relative;width:180px;height:200px;margin:0 auto 6px}
 .bq .wrap .fl{position:absolute;width:56px}
 .bq .wrap .paper{position:absolute;left:40px;top:86px;width:100px;height:110px;background:#c98b5a;clip-path:polygon(0 0,100% 0,62% 100%,38% 100%);border-top:4px solid var(--ink)}
 .bq .wrap .rb{position:absolute;left:72px;top:150px;width:36px;height:14px;background:var(--dpink);border:3px solid var(--ink)}
-.bq .av{width:64px;border:3px solid var(--ink);vertical-align:middle;margin-right:8px}
+.bq .av,.mix .av{width:64px;border:3px solid var(--ink);vertical-align:middle;margin-right:8px}
 .bq p{margin:10px 0 14px;line-height:1.7}
 /* 長椅 */
 .about{display:flex;gap:14px;align-items:flex-start}
@@ -164,7 +177,7 @@ addEventListener("keydown",function(e){keys[e.key.toLowerCase()]=1;});
 addEventListener("keyup",function(e){keys[e.key.toLowerCase()]=0;});
 setTimeout(function(){document.getElementById("hud").classList.add("gone");},7000);
 
-var camX=0,camY=0,last=performance.now(),first=true;
+var camX=0,camY=0,last=performance.now(),first=true,lastNear=undefined,lastTf="",lastCat="",wasMoving=null,lastFlip="";
 function frame(t){
   var dt=Math.min(.05,(t-last)/1000); last=t; var sp=240*dt;
   var kx=(keys["arrowright"]||keys["d"]?1:0)-(keys["arrowleft"]||keys["a"]?1:0), ky=(keys["arrowdown"]||keys["s"]?1:0)-(keys["arrowup"]||keys["w"]?1:0);
@@ -173,14 +186,18 @@ function frame(t){
   else{var ddx=tx-px, ddy=ty-py, dist=Math.hypot(ddx,ddy); if(dist>2){var st=Math.min(sp,dist);px+=ddx/dist*st;py+=ddy/dist*st;moving=true;dx=ddx;}}
   px=Math.max(30,Math.min(MW-30,px)); py=Math.max(60,Math.min(MH-10,py));
   checkBush();
-  cat.style.left=px+"px"; cat.style.top=py+"px"; cat.style.zIndex=Math.round(py)+1; cat.classList.toggle("walk",moving);
-  if(dx<-0.5) catSvg.style.transform="scaleX(-1)"; else if(dx>0.5) catSvg.style.transform="";
+  /* 只在有變化時才動 DOM，站著不動時幾乎不耗效能 */
+  var ck=px.toFixed(1)+","+py.toFixed(1);
+  if(ck!==lastCat){ lastCat=ck; cat.style.left=px+"px"; cat.style.top=py+"px"; cat.style.zIndex=Math.round(py)+1; }
+  if(moving!==wasMoving){ wasMoving=moving; cat.classList.toggle("walk",moving); }
+  var fl=dx<-0.5?"scaleX(-1)":dx>0.5?"":lastFlip; if(fl!==lastFlip){ lastFlip=fl; catSvg.style.transform=fl; }
   var near=null,best=1e9; SPOTS.forEach(function(s){var d=Math.hypot(s.x-px,(s.by-20)-py);var r=s.w?Math.max(150,s.w*0.6):110;if(d<r&&d<best){best=d;near=s;}});
-  SPOTS.forEach(function(s){s.card.classList.toggle("show",s===near); if(s.el) s.el.classList.toggle("near",s===near);});
+  if(near!==lastNear){ lastNear=near; SPOTS.forEach(function(s){s.card.classList.toggle("show",s===near); if(s.el) s.el.classList.toggle("near",s===near);}); }
   var vw=view.clientWidth, vh=view.clientHeight, z=Math.max(vw<700?1.1:1.5, vw/MW, vh/MH); ZOOM=z;
   var wantX=Math.min(0,Math.max(vw-MW*z,vw/2-px*z)), wantY=Math.min(0,Math.max(vh-MH*z,vh/2-py*z));
   var k=first?1:Math.min(1,dt*6); first=false; camX+=(wantX-camX)*k; camY+=(wantY-camY)*k;
-  world.style.transform="translate("+camX+"px,"+camY+"px) scale("+z+")";
+  var tf="translate("+camX.toFixed(1)+"px,"+camY.toFixed(1)+"px) scale("+z.toFixed(3)+")";
+  if(tf!==lastTf){ lastTf=tf; world.style.transform=tf; }
   if(near){ near.card.style.left=(camX+near.sx*z)+"px"; near.card.style.top=(camY+(near.sy-100)*z)+"px"; }
   requestAnimationFrame(frame);
 }
@@ -239,9 +256,49 @@ function bouquet(){
   var c=G.daily(LIVE,"bouquet"); if(!c){toast(G.t("花束攤今天沒開"));return;}
   G.meet(c.id);
   var fl=[[20,30,-18],[62,4,0],[104,30,18],[40,58,-8],[86,58,8]].map(function(p){return '<span class="fl" style="left:'+p[0]+'px;top:'+p[1]+'px;transform:rotate('+p[2]+'deg)">'+G.flowerSVG(c.flower||"#f3a7c1")+'</span>';}).join("");
-  G.modal('<div class="bq"><h3>'+G.t("今天的花束")+'</h3><div class="wrap">'+fl+'<span class="paper"></span><span class="rb"></span></div>'+
+  var m=G.modal('<div class="bq"><h3>'+G.t("今天的花束")+'</h3><div class="wrap">'+fl+'<span class="paper"></span><span class="rb"></span></div>'+
     '<div><img class="av px" src="'+G.img(c,c.pixel)+'" alt="">'+'<b style="font-size:18px">'+G.esc(G.L(c,"name"))+'</b> '+G.badge(c.series,c)+'</div>'+
-    '<p>'+G.esc(G.L(c,"bouquet")||G.L(c,"tagline"))+'</p><a class="pbtn" href="'+G.link("character.html?id="+c.id)+'">'+G.t("認識他")+'</a></div>');
+    '<p>'+G.esc(G.L(c,"bouquet")||G.L(c,"tagline"))+'</p><a class="pbtn" href="'+G.link("character.html?id="+c.id)+'">'+G.t("認識他")+'</a> <button class="pbtn mixb">🌱 '+G.t("調一包花種")+'</button>'+mixLast()+'</div>');
+  m.querySelector(".mixb").addEventListener("click",function(){m.close(); setTimeout(mix,260);});
+}
+/* ---------- 調配花種：選四樣，配出最適合的角色（只配已上架、有寫 match 的） ---------- */
+var MIXQ=[
+  {k:"soil",q:"選一種土",o:[["city","霓虹和雨的城市","🌧"],["sea","深海的鹽","🌊"],["candle","古老的燭火","🕯"],["jungle","叢林的煙","🌿"]]},
+  {k:"water",q:"澆水的方式",o:[["slow","一滴一滴，慢慢來","💧"],["fast","一口氣澆透","🚿"]]},
+  {k:"light",q:"要什麼樣的光",o:[["tsun","嘴硬心軟","🌤"],["gentle","溫柔，會照顧人","☀"],["danger","危險，看不透","🌒"],["cold","冷冷的，只看著你","❄"]]},
+  {k:"start",q:"最後，加一把肥料",o:[["stranger","素不相識","🌰"],["acq","早就認識","🍂"],["enemy","互不相讓","🌶"]]}
+];
+function mixLast(){ var r=G.load("mix",null); var c=r&&LIVE.filter(function(x){return x.id===r.id;})[0]; return c?'<p style="font-size:12px;color:#8a5a5e;margin-top:10px">'+G.t("上次調出來的：")+G.esc(G.L(c,"name"))+'</p>':''; }
+function mixScore(c,a){ var m=c.match; if(!m) return -1; return (m.soil===a.soil?3:0)+(m.light===a.light?3:0)+(m.water===a.water?2:0)+((m.start||[]).indexOf(a.start)>=0?2:0); }
+function mix(){
+  var ans={}, step=0, md=G.modal('<div class="mix"></div>'), box=md.querySelector(".mix");
+  function ask(){
+    var Q=MIXQ[step];
+    box.innerHTML='<h3>🌱 '+G.t("調配花種")+'</h3><small>'+G.t("第 {n} / 4 步",{n:step+1})+'</small><p><b>'+G.t(Q.q)+'</b></p><div class="opts">'+
+      Q.o.map(function(o){return '<button class="opt" data-v="'+o[0]+'"><span>'+o[2]+'</span>'+G.t(o[1])+'</button>';}).join("")+'</div>';
+    box.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){ans[Q.k]=b.getAttribute("data-v"); step++; if(step<MIXQ.length) ask(); else grow();});});
+  }
+  function grow(){
+    var pool=LIVE.filter(function(c){return c.match;}); if(!pool.length) pool=LIVE.slice();
+    /* 同分時用答案組合決定順序，同樣的答案永遠配出同一位 */
+    var key=MIXQ.map(function(Q){return ans[Q.k];}).join("|");
+    function h(str){var x=0;for(var i=0;i<str.length;i++)x=(x*31+str.charCodeAt(i))>>>0;return x;}
+    pool.sort(function(a,b){return (mixScore(b,ans)-mixScore(a,ans)) || (h(key+a.id)-h(key+b.id));});
+    var c=pool[0], c2=pool[1];
+    G.save("mix",{id:c.id,a:ans,t:Date.now()}); G.meet(c.id);
+    var st=0;
+    box.innerHTML='<h3>🌱 '+G.t("調配花種")+'</h3><p>'+G.t("種子發芽了……")+'</p><div class="pot"><div class="pl"></div><span class="soil"></span></div>';
+    var pl=box.querySelector(".pl");
+    (function tick(){ pl.innerHTML=G.plantSVG(c.flower||"#f3a7c1",st); st++; if(st<=5) setTimeout(tick,420); else setTimeout(result,500); })();
+    function result(){
+      box.innerHTML='<h3>'+G.t("你調出來的是")+'</h3><div class="pot big"><div class="pl">'+G.plantSVG(c.flower||"#f3a7c1",5)+'</div><span class="soil"></span></div>'+
+        '<div><img class="av px" src="'+G.img(c,c.pixel)+'" alt=""><b style="font-size:20px">'+G.esc(G.L(c,"name"))+'</b> '+G.badge(c.series,c)+'</div>'+
+        '<p>'+G.esc(G.L(c,"tagline"))+'</p><a class="pbtn" href="'+G.link("character.html?id="+c.id)+'">'+G.t("認識他")+'</a> <button class="pbtn again">'+G.t("再調一次")+'</button>'+
+        (c2?'<p class="also">'+G.t("你也可能喜歡")+'：<a href="'+G.link("character.html?id="+c2.id)+'"><img class="px" src="'+G.img(c2,c2.pixel)+'" alt="">'+G.esc(G.L(c2,"name"))+'</a></p>':'');
+      box.querySelector(".again").addEventListener("click",function(){ans={};step=0;ask();});
+    }
+  }
+  ask();
 }
 /* ---------- 長椅 ---------- */
 function bench(){
