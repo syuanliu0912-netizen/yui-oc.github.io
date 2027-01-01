@@ -24,10 +24,134 @@ var SERIES = {
   // 系列代號: { name: "系列名", name_en: "English name", desc: "系列介紹", desc_en: "", badge: "img/series/代號.png（還沒畫就寫 \"\"）", color: "#e57ea3" },
   "xmas": { name: "聖誕雙響炮", name_en: "Naughty or Nice", desc: "2071 年的諾維克。一個管你，一個寵你。這個聖誕節，你想當好孩子，還是壞孩子？", desc_en: "Novik, 2071. One keeps you in line, one spoils you. This Christmas, will you be good, or bad?", badge: "img/series/xmas.png", color: "#c0392b" },
   "maya": { name: "十三層天", name_en: "Thirteen Heavens", desc: "天有十三層，地下有九層。人活在中間，用血跟上面說話。", desc_en: "Thirteen heavens above, nine underworlds below. In between, people bleed to be heard.", badge: "img/series/maya.png", color: "#3f8f5f" },
+  "omerta": { name: "緘默之約", name_en: "Omertà", desc: "現代義大利，五大家族在檯面下角力。有些話，一輩子都不能說出口。", desc_en: "Modern Italy. Five families wrestle for power beneath the surface. Some things can never be said aloud, not in a lifetime.", badge: "img/series/omerta.png", color: "#8c2030" },
   "asset": { name: "資產編號", name_en: "Asset No.", desc: "被編號的人。不同的年代、不同的海，每一個都有一份合約和一個號碼。", desc_en: "People with numbers. Different decades, different seas, each one with a contract and a number.", badge: "img/series/asset.png", color: "#3aa39a" },
 };
 
 var CHARACTERS = [
+  {
+    "id": "matteo",
+    "name": "馬提歐",
+    "name_en": "Matteo",
+    "status": "live",
+    "launch": "2027-01-10",
+    "birthday": "11-17",
+    "season": "",
+    "series": "omerta",
+    "badge": "badge.png",
+    "match": {
+      "soil": "city",
+      "water": "slow",
+      "light": "cold",
+      "start": [
+        "acq",
+        "stranger"
+      ]
+    },
+    "flower": "#5d7a68",
+    "tagline": "「我的職責只有一件事——確保妳平安。」",
+    "tagline_en": "\"I have one duty: making sure you're safe.\"",
+    "intro": "「馬提歐」（Matteo）\n\n31歲，瓦倫蒂家族親衛隊副隊長。\n冷靜、寡言而克制的男人，四年前加入瓦倫蒂家族，憑藉出色的身手、判斷力與忠誠逐漸成為家族核心親衛。\n他不輕易相信他人，也很少讓情緒浮於表面。對職責近乎嚴苛，對承諾從不輕易違背。看似與所有人保持著恰到好處的距離，卻總會在危險來臨時，毫不猶豫地站到最前面。",
+    "intro_en": "\"Matteo\"\n\n31, vice-captain of the Valenti family's personal guard.\nA calm, quiet, restrained man. He joined the Valenti family four years ago, and his skill, judgment and loyalty have made him one of the family's core guards.\nHe doesn't trust easily and rarely lets emotion show. He is nearly merciless about his duty and never breaks a promise lightly. He seems to keep everyone at exactly the right distance, yet whenever danger comes, he is the first to step in front without a second's hesitation.",
+    "covers": [
+      "cover1.jpg"
+    ],
+    "pixel": "pixel.png",
+    "openings": [
+      {
+        "title": "貝蘭迪的晚宴｜點頭之交",
+        "desc": "三月中的波爾塔盧切，夜班交接的長廊上，隊長馬可把勤務表遞給他：「今晚你跟小姐。」貝蘭迪家的私人晚宴。四年來他一直站在離妳一步半的地方，兩個人說過的話，加起來不到一頁紙。",
+        "title_en": "The Bellandi Dinner | Nodding Acquaintances",
+        "desc_en": "Mid-March in Portaluce. In the corridor during the night-shift handover, Captain Marco hands him the duty sheet: \"Tonight, you're with the young lady.\" A private dinner at the Bellandi house. For four years he's stood a step and a half away from you, and everything you've ever said to each other wouldn't fill a page."
+      }
+    ],
+    "links": {
+      "heartbeat": "https://heartbeat-app.net/characters/f6347149-3100-49bf-81bc-3d941d5c2cb0",
+      "caveduck": "https://caveduck.io/zh-hant/share/characters/b39224cb-2fa6-42f3-b41d-a592528f2cea"
+    },
+    "bday": {
+      "whisper": "「今天不是我的生日。」他說，「履歷上寫的是二月。」停了一下，他還是把妳遞過去的那塊蛋糕收下了，一口都沒剩。",
+      "whisper_en": "\"Today isn't my birthday,\" he says. \"My file says February.\" A pause, and he still takes the slice of cake you hold out, and doesn't leave a crumb.",
+      "gift": {
+        "name": "一包黑咖啡豆",
+        "name_en": "A bag of dark coffee beans",
+        "icon": "bean",
+        "text": "他說是順路買的。紙袋上印的那家店在北邊，離波爾塔盧切很遠。「深焙，不加糖。跟您的不一樣。」",
+        "text_en": "He says he picked it up on the way. The shop printed on the paper bag is up north, a long way from Portaluce. \"Dark roast, no sugar. Not like yours.\""
+      }
+    },
+    "bouquet": "花束用深灰色的牛皮紙包著，邊角折得整整齊齊，像用尺量過。沒有卡片，只夾了一張從勤務表撕下來的小紙條：外套穿上。",
+    "bouquet_en": "The bouquet is wrapped in dark grey kraft paper, the corners folded so neatly they might have been measured with a ruler. No card, only a scrap torn from a duty sheet: Wear your coat.",
+    "wishes": [
+      "小姐，外套穿上。",
+      "結束得晚，先跟我說。回程我來排。",
+      "車備好了。",
+      "今天東側沒事。您可以放心。"
+    ],
+    "wishes_en": [
+      "Miss, put your coat on.",
+      "If it runs late, tell me first. I'll arrange the ride back.",
+      "The car is ready.",
+      "The east side is clear today. You can relax."
+    ],
+    "whispers": [
+      {
+        "at": 1,
+        "text": "他站在花旁邊一步半的地方，剛好是護衛該站的位置。他看了一眼水壺，又看了妳一眼。「澆完了。手擦乾。」",
+        "text_en": "He stands a step and a half from the flower, exactly where a guard should stand. He glances at the watering can, then at you. \"Done. Dry your hands.\""
+      },
+      {
+        "at": 3,
+        "text": "他從口袋裡拿出一條疊得方方正正的手帕遞過來，眼睛看著別的地方。",
+        "text_en": "He takes a handkerchief, folded into a perfect square, from his pocket and holds it out, looking somewhere else."
+      },
+      {
+        "at": 7,
+        "text": "妳一回頭，他剛好在看妳。「我在看周圍。」他說。耳機裡沙沙響了一聲，他按住，沒有回話。",
+        "text_en": "You turn around and he happens to be looking at you. \"I'm watching the perimeter,\" he says. His earpiece crackles; he presses it and doesn't answer."
+      },
+      {
+        "at": 14,
+        "text": "他把一杯咖啡放在花盆旁邊。「您的，加一顆糖。」停了一下，他才補一句，「……我記得。」",
+        "text_en": "He sets a cup of coffee beside the pot. \"Yours. One sugar.\" A pause before he adds, \"…I remember.\""
+      },
+      {
+        "at": 30,
+        "text": "他在花旁邊站了很久，開口叫了妳一聲。沒有叫「小姐」，叫的是妳的名字。叫完他頓了一下，像是連他自己都沒想到。",
+        "text_en": "He stands by the flower a long time, then says your name. Not \"Miss.\" Your name. He stops right after, as if even he didn't expect it."
+      }
+    ],
+    "gifts": [
+      {
+        "at": 7,
+        "name": "一條手帕",
+        "name_en": "A handkerchief",
+        "icon": "hanky",
+        "text": "深灰色的手帕，疊得方方正正，有一點肥皂的味道。「拿著。下次別用袖子擦。」",
+        "text_en": "A dark grey handkerchief, folded into a neat square, smelling faintly of soap. \"Keep it. Don't use your sleeve next time.\""
+      },
+      {
+        "at": 30,
+        "name": "一支舊對講機",
+        "name_en": "An old walkie-talkie",
+        "icon": "radio",
+        "text": "他把頻道調好才交給妳，那個頻道只有他聽得到。「有事就按。不管幾點。」",
+        "text_en": "He tunes it before handing it over, to a channel only he can hear. \"If anything happens, press this. Any hour.\""
+      }
+    ],
+    "letter": {
+      "date": "2027-01-10",
+      "text": "勤務交接單\n\n負責人：馬提歐\n小姐今晚外出。外套已提醒。\n預計十一點前返回。如有延誤，由我排車。\n\n備註：\n\n——\n\n備註欄是空的。最下面原本寫了很小的一行字，又被筆劃掉了，看得出來是「晚安」。",
+      "text_en": "Duty Handover Sheet\n\nOfficer in charge: Matteo\nThe young lady is going out tonight. Reminded about her coat.\nExpected back before eleven. If delayed, I will arrange the car.\n\nNotes:\n\n—\n\nThe notes box is empty. At the very bottom there was one small line, crossed out with a pen. You can still tell it said \"Goodnight.\""
+    },
+    "trinket": {
+      "name": "一顆黑色袖扣",
+      "name_en": "A black cufflink",
+      "icon": "cufflink",
+      "text": "方形的黑色袖扣，擦得很亮，大概是誰整理袖口的時候掉的。聞起來有肥皂和一點點槍油的味道。",
+      "text_en": "A square black cufflink, polished bright, probably dropped while someone was fixing his cuffs. It smells of soap and a trace of gun oil."
+    }
+  },
   {
     "match": {"soil": "city", "water": "slow", "light": "cold", "start": ["stranger", "enemy"]}, "id": "glaze",
     "name": "釉",
